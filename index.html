@@ -1,0 +1,1508 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>寶寶防溢吐奶照護大挑戰</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FFFDF9',
+            peach: '#FF9E80',
+            peachLight: '#FFF0E8',
+            peachDark: '#E07250',
+            mint: '#66C2A5',
+            mintLight: '#E8F8F2',
+            mintDark: '#3E8E75',
+            babyBlue: '#7EC8E3',
+            babyBlueLight: '#EAF6FC',
+            babyBlueDark: '#3B8EB0',
+            warmText: '#4A3F35',
+            warmMuted: '#7D6E61'
+          },
+          fontFamily: {
+            sans: ['"Noto Sans TC"', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      background-color: #FFFDF9;
+      color: #4A3F35;
+      background-image:
+        radial-gradient(circle at 10% 15%, rgba(255, 158, 128, 0.16) 0%, transparent 30%),
+        radial-gradient(circle at 90% 85%, rgba(126, 200, 227, 0.2) 0%, transparent 32%),
+        radial-gradient(circle at 82% 12%, rgba(102, 194, 165, 0.16) 0%, transparent 26%);
+      min-height: 100vh;
+    }
+
+    /* 柔順浮動動畫 */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .animate-float {
+      animation: floatSlow 3s ease-in-out infinite;
+    }
+
+    /* 淡入上移動畫 */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeInUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* ===== 第 2 關：奶嘴滴落動畫 ===== */
+    @keyframes dripTooSlow {
+      0%, 66% { transform: translate(-50%, 0) scale(0.3); opacity: 0; }
+      74% { transform: translate(-50%, 2px) scale(0.75); opacity: 0.9; }
+      92% { transform: translate(-50%, 58px) scale(0.7); opacity: 0.85; }
+      100% { transform: translate(-50%, 72px) scale(0.5); opacity: 0; }
+    }
+    .drip-slow {
+      animation: dripTooSlow 3.8s infinite ease-in;
+    }
+
+    @keyframes dripIdeal {
+      0% { transform: translate(-50%, 0) scale(0.4); opacity: 0; }
+      18% { transform: translate(-50%, 4px) scale(1); opacity: 1; }
+      85% { transform: translate(-50%, 64px) scale(0.95); opacity: 1; }
+      100% { transform: translate(-50%, 76px) scale(0.7); opacity: 0; }
+    }
+    .drip-ideal-1 { animation: dripIdeal 1.35s infinite ease-in; }
+    .drip-ideal-2 { animation: dripIdeal 1.35s infinite ease-in 0.68s; }
+
+    @keyframes streamFast {
+      0% { transform: translate(-50%, 0) scaleY(0.92); opacity: 0.95; }
+      50% { transform: translate(-50%, 3px) scaleY(1.06); opacity: 1; }
+      100% { transform: translate(-50%, 0) scaleY(0.92); opacity: 0.95; }
+    }
+    @keyframes splashDrop {
+      0% { transform: translate(-50%, 56px) scale(0.45); opacity: 0.95; }
+      100% { transform: translate(calc(-50% + var(--tx, 10px)), 74px) scale(0.2); opacity: 0; }
+    }
+    .milk-stream { animation: streamFast 0.24s infinite linear; }
+    .splash-1 { --tx: -14px; animation: splashDrop 0.44s infinite ease-out; }
+    .splash-2 { --tx: 14px; animation: splashDrop 0.44s infinite ease-out 0.14s; }
+    .splash-3 { --tx: -6px; animation: splashDrop 0.44s infinite ease-out 0.28s; }
+
+    /* ===== 第 4 關：拍嗝氣泡與震動動畫 ===== */
+    @keyframes burpBubble {
+      0% { transform: translate(0, 0) scale(0.5); opacity: 0; }
+      20% { opacity: 0.95; }
+      100% { transform: translate(var(--bx, 12px), -92px) scale(1.25); opacity: 0; }
+    }
+    .burp-bubble {
+      animation: burpBubble 1.1s ease-out forwards;
+    }
+
+    @keyframes patMotion {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      40% { transform: translate(-11px, 6px) rotate(-12deg); }
+      70% { transform: translate(0, 0) rotate(0deg); }
+    }
+    .animate-pat {
+      animation: patMotion 0.34s ease-in-out;
+    }
+
+    @keyframes gentleShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-4px) rotate(-1deg); }
+      50% { transform: translateX(4px) rotate(1deg); }
+      75% { transform: translateX(-2px); }
+    }
+    .animate-shake {
+      animation: gentleShake 0.32s ease-in-out;
+    }
+
+    /* 自訂滑桿樣式 */
+    input[type='range'].angle-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 14px;
+      border-radius: 999px;
+      background: linear-gradient(
+        to right,
+        #FCA5A5 0%,
+        #FCA5A5 48%,
+        #66C2A5 50%,
+        #66C2A5 66.6%,
+        #FCD34D 68%,
+        #FCD34D 100%
+      );
+      outline: none;
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.08);
+    }
+    input[type='range'].angle-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 4px solid #FF9E80;
+      box-shadow: 0 3px 8px rgba(74, 63, 53, 0.25);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    input[type='range'].angle-slider::-webkit-slider-thumb:active {
+      transform: scale(1.12);
+    }
+    input[type='range'].angle-slider::-moz-range-thumb {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 4px solid #FF9E80;
+      box-shadow: 0 3px 8px rgba(74, 63, 53, 0.25);
+      cursor: pointer;
+    }
+
+    /* 立體按鈕 */
+    .btn-primary {
+      background: linear-gradient(135deg, #FFB097 0%, #FF9E80 100%);
+      color: #ffffff;
+      box-shadow: 0 5px 0 #DF7A5B, 0 10px 18px rgba(255, 158, 128, 0.3);
+      transition: all 0.15s ease;
+    }
+    .btn-primary:hover:not(:disabled) {
+      filter: brightness(1.03);
+      transform: translateY(-1px);
+    }
+    .btn-primary:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 #DF7A5B, 0 4px 8px rgba(255, 158, 128, 0.2);
+    }
+
+    .btn-mint {
+      background: linear-gradient(135deg, #76CEB2 0%, #66C2A5 100%);
+      color: #ffffff;
+      box-shadow: 0 5px 0 #489C82, 0 10px 18px rgba(102, 194, 165, 0.28);
+      transition: all 0.15s ease;
+    }
+    .btn-mint:hover:not(:disabled) {
+      filter: brightness(1.03);
+      transform: translateY(-1px);
+    }
+    .btn-mint:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 #489C82, 0 4px 8px rgba(102, 194, 165, 0.2);
+    }
+
+    .btn-blue {
+      background: linear-gradient(135deg, #91D2EA 0%, #7EC8E3 100%);
+      color: #ffffff;
+      box-shadow: 0 5px 0 #53A5C4, 0 10px 18px rgba(126, 200, 227, 0.28);
+      transition: all 0.15s ease;
+    }
+    .btn-blue:hover:not(:disabled) {
+      filter: brightness(1.03);
+      transform: translateY(-1px);
+    }
+    .btn-blue:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 #53A5C4, 0 4px 8px rgba(126, 200, 227, 0.2);
+    }
+
+    button:disabled {
+      opacity: 0.58;
+      cursor: not-allowed;
+      transform: none !important;
+    }
+
+    .card-soft {
+      background: rgba(255, 255, 255, 0.96);
+      border: 2px solid #F6E9DE;
+      box-shadow: 0 12px 30px rgba(154, 123, 98, 0.09);
+    }
+  </style>
+</head>
+<body class="px-3 py-4 sm:px-6 sm:py-6 flex flex-col items-center justify-start">
+
+  <!-- 主容器 -->
+  <div class="w-full max-w-3xl mx-auto">
+
+    <!-- 頂部功能列：右側永遠保留低調的試算表設定按鈕 -->
+    <div class="flex items-center justify-end mb-2.5">
+      <button id="openSettingsBtn" type="button"
+        class="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-full bg-white/85 hover:bg-white border border-[#EADCD0] text-warmMuted hover:text-warmText shadow-sm transition">
+        <span>⚙️ 試算表連線設定</span>
+        <span id="connStatusDot" class="w-2 h-2 rounded-full bg-amber-400"></span>
+      </button>
+    </div>
+
+    <!-- 遊戲進度與分數列（進入關卡後顯示） -->
+    <header id="gameHeader" class="hidden mb-4 sm:mb-5 animate-fade-in">
+      <div class="card-soft rounded-2xl px-4 py-3 sm:px-5 sm:py-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
+        <div class="flex items-center justify-between sm:justify-start gap-3">
+          <button id="homeBtn" type="button" title="回首頁"
+            class="w-9 h-9 rounded-xl bg-peachLight hover:bg-peach/30 text-peachDark flex items-center justify-center transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5M5 9.5V20a1 1 0 001 1h4.5v-5.5h3V21H18a1 1 0 001-1V9.5" />
+            </svg>
+          </button>
+          <div>
+            <p id="headerPlayerInfo" class="text-xs font-medium text-warmMuted leading-none mb-1">寶寶防溢吐奶照護大挑戰</p>
+            <p id="stageLabel" class="text-sm sm:text-base font-bold text-warmText leading-none">第 1 關 / 共 4 關</p>
+          </div>
+          <!-- 手機版得分 -->
+          <div class="sm:hidden bg-mintLight text-mintDark font-black px-3 py-1.5 rounded-xl text-sm flex items-center gap-1">
+            <span>★</span>
+            <span id="scoreValueMobile">0</span>
+            <span class="text-xs font-medium">/100</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3 flex-1 sm:max-w-xs">
+          <div class="flex-1 bg-peachLight rounded-full h-3.5 overflow-hidden p-0.5 border border-peach/30">
+            <div id="progressBar" class="h-full rounded-full bg-gradient-to-r from-peach to-mint transition-all duration-500" style="width: 25%"></div>
+          </div>
+          <div class="hidden sm:flex bg-mintLight text-mintDark font-black px-3.5 py-1.5 rounded-xl text-sm items-center gap-1 shrink-0">
+            <span>★</span>
+            <span id="scoreValue">0</span>
+            <span class="text-xs font-medium">/100</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ==================== 首頁 ==================== -->
+    <section id="screen-home" class="card-soft rounded-3xl p-6 sm:p-9 text-center animate-fade-in">
+      <!-- 可愛寶寶 SVG 主視覺 -->
+      <div class="mx-auto w-32 h-32 sm:w-40 sm:h-40 mb-3 animate-float">
+        <svg viewBox="0 0 200 200" class="w-full h-full drop-shadow-sm">
+          <circle cx="100" cy="100" r="88" fill="#FFF0E8" />
+          <circle cx="100" cy="100" r="76" fill="#FFFDF9" />
+          <path d="M40 52l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#66C2A5" opacity="0.65" />
+          <path d="M162 56l2.5 5.5 5.5 2.5-5.5 2.5-2.5 5.5-2.5-5.5-5.5-2.5 5.5-2.5z" fill="#7EC8E3" opacity="0.8" />
+          <!-- 襁褓身體 -->
+          <path d="M58 142 C58 112, 142 112, 142 142 C142 172, 122 182, 100 182 C78 182, 58 172, 58 142 Z" fill="#EAF6FC" stroke="#7EC8E3" stroke-width="2.5" />
+          <path d="M64 146 Q100 128 136 146" fill="none" stroke="#7EC8E3" stroke-width="3.5" stroke-linecap="round" />
+          <path d="M74 164 Q100 150 126 164" fill="none" stroke="#7EC8E3" stroke-width="3.5" stroke-linecap="round" />
+          <!-- 寶寶頭部 -->
+          <circle cx="100" cy="96" r="38" fill="#FFE8D6" stroke="#F0C7AE" stroke-width="2.5" />
+          <path d="M98 58 C92 48, 110 46, 108 58 C115 51, 122 58, 112 64" fill="none" stroke="#A67C5B" stroke-width="4" stroke-linecap="round" />
+          <ellipse cx="78" cy="104" rx="7" ry="4.5" fill="#FF9E80" opacity="0.55" />
+          <ellipse cx="122" cy="104" rx="7" ry="4.5" fill="#FF9E80" opacity="0.55" />
+          <path d="M80 94 Q85 88 90 94" fill="none" stroke="#5C4B3E" stroke-width="3.2" stroke-linecap="round" />
+          <path d="M110 94 Q115 88 120 94" fill="none" stroke="#5C4B3E" stroke-width="3.2" stroke-linecap="round" />
+          <path d="M93 106 Q100 114 107 106" fill="none" stroke="#E07250" stroke-width="3" stroke-linecap="round" />
+          <!-- 小奶瓶 -->
+          <g transform="translate(132, 92) rotate(22)">
+            <rect x="0" y="18" width="24" height="36" rx="7" fill="#FFFFFF" stroke="#7EC8E3" stroke-width="2.5" />
+            <rect x="2" y="34" width="20" height="18" rx="4" fill="#FFF1D0" />
+            <rect x="-2" y="12" width="28" height="8" rx="3" fill="#66C2A5" />
+            <path d="M6 12 C6 4, 18 4, 18 12 Z" fill="#F9D5B4" />
+          </g>
+        </svg>
+      </div>
+
+      <span class="inline-block bg-babyBlueLight text-babyBlueDark text-xs sm:text-sm font-bold px-4 py-1.5 rounded-full mb-2.5">
+        親職與護理互動衛教小遊戲
+      </span>
+      <h1 class="text-2xl sm:text-4xl font-black text-warmText tracking-tight mb-2.5">
+        寶寶防溢吐奶照護大挑戰
+      </h1>
+      <p class="text-sm sm:text-base text-warmMuted max-w-xl mx-auto leading-relaxed mb-6">
+        透過 4 個情境模擬關卡，學會掌握<span class="font-bold text-peachDark">新生兒胃容量</span>、<span class="font-bold text-babyBlueDark">奶嘴流速</span>、<span class="font-bold text-mintDark">餵食角度</span>與<span class="font-bold text-peachDark">餵後姿勢</span>，降低溢吐奶與吸入性肺炎風險！
+      </p>
+
+      <!-- 參與者基本資料表單 -->
+      <div class="max-w-md mx-auto bg-cream rounded-2xl p-4 sm:p-5 border-2 border-peachLight text-left mb-6 shadow-sm">
+        <div class="text-xs font-black text-peachDark mb-3 flex items-center gap-1.5">
+          <span>📝</span>
+          <span>參與者基本資料（將記錄於挑戰成績中）</span>
+        </div>
+
+        <div class="space-y-3.5">
+          <!-- 姓名輸入 -->
+          <div>
+            <label for="playerNameInput" class="block text-xs font-bold text-warmText mb-1">
+              參與者姓名／稱呼 <span class="text-warmMuted font-normal">（未填寫則預設為「匿名家長」）</span>
+            </label>
+            <input id="playerNameInput" type="text" maxlength="30" placeholder="例如：王小美"
+              class="w-full rounded-xl border-2 border-[#EADCD0] bg-white px-3.5 py-2.5 text-sm font-medium text-warmText focus:outline-none focus:border-peach transition" />
+          </div>
+
+          <!-- 身分別選擇 -->
+          <div>
+            <span class="block text-xs font-bold text-warmText mb-1.5">身分別</span>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" id="roleButtons">
+              <button type="button" data-role="新手爸媽"
+                class="role-btn px-3 py-2 rounded-xl text-xs font-bold border-2 border-peach bg-peachLight text-peachDark transition">
+                新手爸媽
+              </button>
+              <button type="button" data-role="準爸媽"
+                class="role-btn px-3 py-2 rounded-xl text-xs font-bold border-2 border-[#EADCD0] bg-white text-warmMuted hover:border-peach/60 transition">
+                準爸媽
+              </button>
+              <button type="button" data-role="護理人員"
+                class="role-btn px-3 py-2 rounded-xl text-xs font-bold border-2 border-[#EADCD0] bg-white text-warmMuted hover:border-peach/60 transition">
+                護理人員
+              </button>
+              <button type="button" data-role="其他"
+                class="role-btn px-3 py-2 rounded-xl text-xs font-bold border-2 border-[#EADCD0] bg-white text-warmMuted hover:border-peach/60 transition">
+                其他
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button id="startGameBtn" type="button" class="btn-primary text-lg sm:text-xl font-black px-10 py-3.5 rounded-2xl inline-flex items-center gap-2">
+        <span>開始挑戰</span>
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+        </svg>
+      </button>
+    </section>
+
+    <!-- ==================== 第 1 關：認識新生兒胃容量 ==================== -->
+    <section id="screen-stage1" class="hidden card-soft rounded-3xl p-5 sm:p-8 animate-fade-in">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <span class="bg-peachLight text-peachDark text-xs font-bold px-3 py-1 rounded-full">第 1 關・配對題（滿分 25 分）</span>
+        <span class="text-xs text-warmMuted font-medium">將出生天數配對到對應的胃容量水果</span>
+      </div>
+
+      <h2 class="text-xl sm:text-2xl font-black text-warmText mb-2">認識新生兒的胃容量</h2>
+      <p class="text-sm text-warmMuted mb-5">
+        剛出生的寶寶胃容量非常有限，請為每個天數選擇正確的水果與容量大小！
+      </p>
+
+      <div class="space-y-3.5 mb-5">
+        <div class="bg-cream rounded-2xl p-4 border-2 border-peachLight flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-2xl bg-peachLight text-peachDark font-black flex items-center justify-center shrink-0">D1</div>
+            <div>
+              <div class="font-bold text-warmText">出生第 1 天</div>
+              <div class="text-xs text-warmMuted">初生第一天的寶寶</div>
+            </div>
+          </div>
+          <select id="s1-day1" class="w-full sm:w-64 rounded-xl border-2 border-peach/40 bg-white px-3 py-2.5 text-sm font-bold text-warmText focus:outline-none focus:border-peachDark">
+            <option value="">-- 請選擇水果與容量 --</option>
+            <option value="25">荔枝（約 25cc）</option>
+            <option value="5">龍眼（約 5cc）</option>
+            <option value="50">桃子（約 50cc）</option>
+          </select>
+        </div>
+
+        <div class="bg-cream rounded-2xl p-4 border-2 border-babyBlueLight flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-2xl bg-babyBlueLight text-babyBlueDark font-black flex items-center justify-center shrink-0">D4-5</div>
+            <div>
+              <div class="font-bold text-warmText">出生第 4～5 天</div>
+              <div class="text-xs text-warmMuted">出生近一週的寶寶</div>
+            </div>
+          </div>
+          <select id="s1-day45" class="w-full sm:w-64 rounded-xl border-2 border-babyBlue/50 bg-white px-3 py-2.5 text-sm font-bold text-warmText focus:outline-none focus:border-babyBlueDark">
+            <option value="">-- 請選擇水果與容量 --</option>
+            <option value="50">桃子（約 50cc）</option>
+            <option value="5">龍眼（約 5cc）</option>
+            <option value="25">荔枝（約 25cc）</option>
+          </select>
+        </div>
+
+        <div class="bg-cream rounded-2xl p-4 border-2 border-mintLight flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-2xl bg-mintLight text-mintDark font-black flex items-center justify-center shrink-0">D7</div>
+            <div>
+              <div class="font-bold text-warmText">出生第 7 天</div>
+              <div class="text-xs text-warmMuted">滿一週大的寶寶</div>
+            </div>
+          </div>
+          <select id="s1-day7" class="w-full sm:w-64 rounded-xl border-2 border-mint/50 bg-white px-3 py-2.5 text-sm font-bold text-warmText focus:outline-none focus:border-mintDark">
+            <option value="">-- 請選擇水果與容量 --</option>
+            <option value="25">荔枝（約 25cc）</option>
+            <option value="50">桃子（約 50cc）</option>
+            <option value="5">龍眼（約 5cc）</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="s1-warn" class="hidden mb-4 bg-amber-50 border border-amber-200 text-amber-800 text-sm font-medium rounded-xl px-4 py-2.5">
+        請先完成 3 個天數的配對再送出答案喔！
+      </div>
+
+      <div id="s1-actions" class="text-center">
+        <button id="s1-submitBtn" type="button" class="btn-primary font-black px-8 py-3 rounded-2xl text-base">
+          送出配對結果
+        </button>
+      </div>
+
+      <div id="s1-feedback" class="hidden mt-5 animate-fade-in">
+        <div id="s1-resultBanner" class="rounded-2xl p-4 mb-4 font-bold text-sm sm:text-base"></div>
+
+        <!-- 視覺化大小比例圓形圖 -->
+        <div class="bg-cream rounded-2xl p-4 sm:p-5 border-2 border-mintLight mb-4">
+          <p class="text-center font-bold text-warmText text-sm mb-3">新生兒胃容量視覺化比例圖</p>
+          <div class="grid grid-cols-3 gap-2 sm:gap-4 items-end text-center">
+            <div class="flex flex-col items-center">
+              <div class="h-24 flex items-end justify-center mb-2">
+                <svg width="46" height="46" viewBox="0 0 60 60">
+                  <circle cx="30" cy="30" r="14" fill="#C9966B" stroke="#8C5E3C" stroke-width="2.5" />
+                  <circle cx="25" cy="25" r="3.5" fill="#E3BC9A" opacity="0.7" />
+                </svg>
+              </div>
+              <span class="text-xs sm:text-sm font-black text-peachDark">出生第 1 天</span>
+              <span class="text-[11px] sm:text-xs font-bold text-warmText">龍眼（約 5cc）</span>
+            </div>
+            <div class="flex flex-col items-center">
+              <div class="h-24 flex items-end justify-center mb-2">
+                <svg width="64" height="64" viewBox="0 0 70 70">
+                  <ellipse cx="35" cy="36" rx="22" ry="20" fill="#E87A7A" stroke="#B84B4B" stroke-width="2.5" />
+                  <circle cx="28" cy="28" r="2.5" fill="#FAD4D4" opacity="0.8" />
+                  <circle cx="42" cy="32" r="2" fill="#FAD4D4" opacity="0.8" />
+                  <circle cx="33" cy="43" r="2.2" fill="#FAD4D4" opacity="0.8" />
+                </svg>
+              </div>
+              <span class="text-xs sm:text-sm font-black text-babyBlueDark">出生第 4～5 天</span>
+              <span class="text-[11px] sm:text-xs font-bold text-warmText">荔枝（約 25cc）</span>
+            </div>
+            <div class="flex flex-col items-center">
+              <div class="h-24 flex items-end justify-center mb-2">
+                <svg width="88" height="88" viewBox="0 0 90 90">
+                  <path d="M45 78 C20 78, 12 52, 20 32 C27 16, 40 20, 45 27 C50 20, 63 16, 70 32 C78 52, 70 78, 45 78 Z" fill="#FF9E80" stroke="#D97250" stroke-width="2.5" />
+                  <path d="M45 27 C43 16, 54 11, 60 15 C55 21, 49 23, 45 27 Z" fill="#66C2A5" />
+                  <ellipse cx="32" cy="38" rx="6" ry="10" transform="rotate(-15 32 38)" fill="#FFE0CC" opacity="0.7" />
+                </svg>
+              </div>
+              <span class="text-xs sm:text-sm font-black text-mintDark">出生第 7 天</span>
+              <span class="text-[11px] sm:text-xs font-bold text-warmText">桃子（約 50cc）</span>
+            </div>
+          </div>
+          <div class="mt-4 pt-3 border-t border-mint/30 text-xs sm:text-sm text-warmText leading-relaxed">
+            <span class="font-black text-mintDark">衛教說明：</span>
+            2 歲以前幼兒的胃較呈<strong>水平位置（牛角形）</strong>，且下食道（賁門）括約肌尚未成熟、胃容量有限，因此宜採<strong>「少量多餐」</strong>，避免胃脹滿溢。
+          </div>
+        </div>
+
+        <div class="text-center">
+          <button id="s1-nextBtn" type="button" class="btn-mint font-black px-8 py-3 rounded-2xl text-base inline-flex items-center gap-2">
+            <span>前往第 2 關</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 第 2 關：挑選合適的奶嘴流速 ==================== -->
+    <section id="screen-stage2" class="hidden card-soft rounded-3xl p-5 sm:p-8 animate-fade-in">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <span class="bg-babyBlueLight text-babyBlueDark text-xs font-bold px-3 py-1 rounded-full">第 2 關・情境選擇題（滿分 25 分）</span>
+        <span class="text-xs text-warmMuted font-medium">觀察 3 支倒立奶瓶的滴落速度</span>
+      </div>
+
+      <h2 class="text-xl sm:text-2xl font-black text-warmText mb-2">挑選合適的奶嘴流速</h2>
+      <p class="text-sm text-warmMuted mb-5">
+        奶嘴主要是控制奶水流速。請觀察下方 3 種倒立奶瓶的奶水滴落情形，點選<strong>最合適</strong>的奶嘴！
+      </p>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-5">
+        <!-- A：孔洞過小 -->
+        <button type="button" data-choice="A"
+          class="s2-card bg-cream hover:bg-white rounded-2xl p-4 border-2 border-peachLight hover:border-babyBlue transition-all text-center flex flex-col items-center cursor-pointer">
+          <div class="text-xs font-bold text-warmMuted mb-2 bg-white px-3 py-1 rounded-full border border-peachLight">選項 A</div>
+          <div class="relative w-28 h-40 flex flex-col items-center justify-start pt-1">
+            <div class="w-16 h-12 rounded-t-xl bg-white border-2 border-babyBlue overflow-hidden relative flex items-end">
+              <div class="w-full h-9 bg-[#FFF0C9]"></div>
+            </div>
+            <div class="w-20 h-3.5 bg-mint rounded-md"></div>
+            <div class="w-8 h-7 bg-[#F8D0AC] rounded-b-full border border-[#D8A377] relative z-10"></div>
+            <div class="relative w-full flex-1 overflow-hidden">
+              <div class="drip-slow absolute left-1/2 top-0 w-2.5 h-3.5 rounded-full bg-[#FFE9B0] border border-[#E5C168]"></div>
+            </div>
+          </div>
+          <div class="font-black text-warmText mt-1">孔洞過小</div>
+          <div class="text-xs text-warmMuted mt-0.5">久久才滴一滴，吸吮費力</div>
+        </button>
+
+        <!-- B：孔洞合適 -->
+        <button type="button" data-choice="B"
+          class="s2-card bg-cream hover:bg-white rounded-2xl p-4 border-2 border-peachLight hover:border-babyBlue transition-all text-center flex flex-col items-center cursor-pointer">
+          <div class="text-xs font-bold text-warmMuted mb-2 bg-white px-3 py-1 rounded-full border border-peachLight">選項 B</div>
+          <div class="relative w-28 h-40 flex flex-col items-center justify-start pt-1">
+            <div class="w-16 h-12 rounded-t-xl bg-white border-2 border-babyBlue overflow-hidden relative flex items-end">
+              <div class="w-full h-9 bg-[#FFF0C9]"></div>
+            </div>
+            <div class="w-20 h-3.5 bg-mint rounded-md"></div>
+            <div class="w-8 h-7 bg-[#F8D0AC] rounded-b-full border border-[#D8A377] relative z-10"></div>
+            <div class="relative w-full flex-1 overflow-hidden">
+              <div class="drip-ideal-1 absolute left-1/2 top-0 w-3 h-4 rounded-full bg-[#FFE9B0] border border-[#E5C168]"></div>
+              <div class="drip-ideal-2 absolute left-1/2 top-0 w-3 h-4 rounded-full bg-[#FFE9B0] border border-[#E5C168]"></div>
+            </div>
+          </div>
+          <div class="font-black text-warmText mt-1">孔洞合適</div>
+          <div class="text-xs text-warmMuted mt-0.5">穩定一滴一滴落下</div>
+        </button>
+
+        <!-- C：孔洞過大 -->
+        <button type="button" data-choice="C"
+          class="s2-card bg-cream hover:bg-white rounded-2xl p-4 border-2 border-peachLight hover:border-babyBlue transition-all text-center flex flex-col items-center cursor-pointer">
+          <div class="text-xs font-bold text-warmMuted mb-2 bg-white px-3 py-1 rounded-full border border-peachLight">選項 C</div>
+          <div class="relative w-28 h-40 flex flex-col items-center justify-start pt-1">
+            <div class="w-16 h-12 rounded-t-xl bg-white border-2 border-babyBlue overflow-hidden relative flex items-end">
+              <div class="w-full h-9 bg-[#FFF0C9]"></div>
+            </div>
+            <div class="w-20 h-3.5 bg-mint rounded-md"></div>
+            <div class="w-8 h-7 bg-[#F8D0AC] rounded-b-full border border-[#D8A377] relative z-10"></div>
+            <div class="relative w-full flex-1 overflow-hidden">
+              <div class="milk-stream absolute left-1/2 top-0 w-3.5 h-16 bg-[#FFE9B0] border-x border-[#E5C168] rounded-b-full"></div>
+              <div class="splash-1 absolute left-1/2 top-0 w-2 h-2 rounded-full bg-[#FFE9B0]"></div>
+              <div class="splash-2 absolute left-1/2 top-0 w-2 h-2 rounded-full bg-[#FFE9B0]"></div>
+              <div class="splash-3 absolute left-1/2 top-0 w-1.5 h-1.5 rounded-full bg-[#FFE9B0]"></div>
+            </div>
+          </div>
+          <div class="font-black text-warmText mt-1">孔洞過大</div>
+          <div class="text-xs text-warmMuted mt-0.5">如水柱般快速連續流出</div>
+        </button>
+      </div>
+
+      <div id="s2-feedback" class="hidden animate-fade-in">
+        <div id="s2-resultBanner" class="rounded-2xl p-4 mb-4 text-sm sm:text-base font-bold"></div>
+        <div class="bg-cream rounded-2xl p-4 border-2 border-babyBlueLight text-xs sm:text-sm text-warmText leading-relaxed mb-4">
+          <span class="font-black text-babyBlueDark">國民健康署奶嘴流速解析：</span>
+          一個合適的奶嘴，液體應從奶嘴中<strong>穩定滴落，但不會快速大量流出</strong>。若奶嘴孔洞過大，寶寶容易<strong>嗆到或吸入過多氣體，造成吐奶現象</strong>，建議更換小孔洞的奶嘴頭並觀察改善情形。
+        </div>
+        <div class="text-center">
+          <button id="s2-nextBtn" type="button" class="btn-mint font-black px-8 py-3 rounded-2xl text-base inline-flex items-center gap-2">
+            <span>前往第 3 關</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 第 3 關：調整正確餵食角度 ==================== -->
+    <section id="screen-stage3" class="hidden card-soft rounded-3xl p-5 sm:p-8 animate-fade-in">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <span class="bg-mintLight text-mintDark text-xs font-bold px-3 py-1 rounded-full">第 3 關・滑桿模擬（滿分 25 分）</span>
+        <span class="text-xs text-warmMuted font-medium">目標：將床頭抬高至 45°～60°</span>
+      </div>
+
+      <h2 class="text-xl sm:text-2xl font-black text-warmText mb-2">調整正確的餵食角度</h2>
+      <p class="text-sm text-warmMuted mb-4">
+        請拖動下方滑桿，將床頭抬高至防逆流的最佳角度，保持<strong>頭高腳低，身體、頭部、肩呈一直線</strong>！
+      </p>
+
+      <div class="bg-gradient-to-b from-babyBlueLight to-cream rounded-2xl border-2 border-babyBlue/40 p-4 mb-5 relative overflow-hidden">
+        <div class="absolute top-3 right-3 bg-white/95 border-2 border-peach/40 rounded-2xl px-3.5 py-1.5 text-center shadow-sm">
+          <div class="text-[11px] font-bold text-warmMuted leading-none">目前角度</div>
+          <div id="s3-angleText" class="text-2xl font-black text-peachDark leading-tight">15°</div>
+        </div>
+
+        <svg viewBox="0 0 420 230" class="w-full max-w-lg mx-auto h-auto">
+          <line x1="20" y1="200" x2="400" y2="200" stroke="#D7C3B1" stroke-width="4" stroke-linecap="round" />
+          <g opacity="0.24">
+            <path d="M 120 175 L 220 75 A 141 141 0 0 0 190 52 Z" fill="#66C2A5" />
+          </g>
+          <text x="195" y="48" font-size="11" font-weight="700" fill="#3E8E75">目標 45°~60°</text>
+          <line x1="120" y1="175" x2="310" y2="175" stroke="#BFA895" stroke-width="2" stroke-dasharray="5,5" />
+          <rect x="96" y="175" width="14" height="25" rx="4" fill="#BFA895" />
+          <rect x="300" y="175" width="14" height="25" rx="4" fill="#BFA895" />
+
+          <g id="s3-bedGroup" transform="rotate(-15 120 175)">
+            <rect x="95" y="166" width="225" height="14" rx="7" fill="#E8C9A9" stroke="#C59B72" stroke-width="2" />
+            <rect x="255" y="148" width="52" height="18" rx="9" fill="#FFFFFF" stroke="#7EC8E3" stroke-width="2" />
+            <rect x="135" y="138" width="110" height="28" rx="14" fill="#EAF6FC" stroke="#7EC8E3" stroke-width="2" />
+            <path d="M168 140 Q176 152 168 164" fill="none" stroke="#7EC8E3" stroke-width="2.5" />
+            <path d="M202 140 Q210 152 202 164" fill="none" stroke="#7EC8E3" stroke-width="2.5" />
+            <circle cx="268" cy="138" r="24" fill="#FFE8D6" stroke="#EABFA3" stroke-width="2" />
+            <ellipse cx="264" cy="146" rx="4.5" ry="3" fill="#FF9E80" opacity="0.55" />
+            <circle cx="262" cy="134" r="2.5" fill="#5C4B3E" />
+            <path d="M254 140 Q256 144 259 141" fill="none" stroke="#E07250" stroke-width="2" stroke-linecap="round" />
+            <path d="M276 116 Q284 109 282 120" fill="none" stroke="#A67C5B" stroke-width="2.5" stroke-linecap="round" />
+          </g>
+          <circle cx="120" cy="175" r="7" fill="#FF9E80" stroke="#FFFFFF" stroke-width="2.5" />
+        </svg>
+
+        <div class="max-w-md mx-auto mt-2">
+          <div class="flex justify-between text-xs font-bold text-warmMuted mb-1.5">
+            <span>0° (平躺)</span>
+            <span class="text-mintDark">45°～60° (理想)</span>
+            <span>90° (直坐)</span>
+          </div>
+          <input id="s3-slider" type="range" min="0" max="90" value="15" step="1" class="angle-slider" />
+        </div>
+      </div>
+
+      <div id="s3-actions" class="text-center">
+        <button id="s3-confirmBtn" type="button" class="btn-primary font-black px-8 py-3 rounded-2xl text-base">
+          確認角度
+        </button>
+      </div>
+
+      <div id="s3-feedback" class="hidden mt-5 animate-fade-in">
+        <div id="s3-resultBanner" class="rounded-2xl p-4 mb-4 text-sm sm:text-base font-bold"></div>
+        <div class="bg-cream rounded-2xl p-4 border-2 border-mintLight text-xs sm:text-sm text-warmText leading-relaxed mb-4">
+          <span class="font-black text-mintDark">正確餵食姿勢：</span>
+          將床頭抬高 <strong>45°～60°</strong> 呈頭高腳低，並保持<strong>身體、頭部、肩呈一直線</strong>，能有效降低生理性胃食道逆流、溢吐奶及吸入性肺炎的風險。
+        </div>
+        <div class="text-center">
+          <button id="s3-nextBtn" type="button" class="btn-mint font-black px-8 py-3 rounded-2xl text-base inline-flex items-center gap-2">
+            <span>前往第 4 關</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 第 4 關：餵後拍嗝與最佳臥位 ==================== -->
+    <section id="screen-stage4" class="hidden card-soft rounded-3xl p-5 sm:p-8 animate-fade-in">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <span class="bg-peachLight text-peachDark text-xs font-bold px-3 py-1 rounded-full">第 4 關・實作＋複選題（滿分 25 分）</span>
+        <span id="s4-stepBadge" class="text-xs font-bold text-babyBlueDark bg-babyBlueLight px-3 py-1 rounded-full">步驟 1：拍嗝排氣</span>
+      </div>
+
+      <!-- 步驟 1：拍嗝 -->
+      <div id="s4-stepA">
+        <h2 class="text-xl sm:text-2xl font-black text-warmText mb-2">步驟 1：輕拍背部幫寶寶排氣</h2>
+        <p class="text-sm text-warmMuted mb-4">
+          請點擊下方按鈕（或直接點擊寶寶背部）<strong>輕拍 5 次</strong>，幫助寶寶排出胃裡的嗝氣！
+        </p>
+
+        <div class="relative bg-gradient-to-b from-peachLight/70 to-white rounded-2xl border-2 border-peachLight p-6 mb-5 flex flex-col items-center justify-center overflow-hidden min-h-[210px]">
+          <div id="s4-bubbleLayer" class="pointer-events-none absolute inset-0 flex items-center justify-center"></div>
+
+          <div id="s4-babyWrap" class="relative w-40 h-36 cursor-pointer select-none" title="點擊輕拍寶寶背部">
+            <svg viewBox="0 0 180 160" class="w-full h-full">
+              <path d="M20 155 C20 90, 90 80, 95 155 Z" fill="#E8F8F2" stroke="#66C2A5" stroke-width="2" />
+              <ellipse cx="98" cy="112" rx="30" ry="38" fill="#EAF6FC" stroke="#7EC8E3" stroke-width="2.5" />
+              <circle cx="88" cy="64" r="24" fill="#FFE8D6" stroke="#EABFA3" stroke-width="2.5" />
+              <path d="M84 40 Q94 34 92 44" fill="none" stroke="#A67C5B" stroke-width="3" stroke-linecap="round" />
+              <circle cx="108" cy="66" r="5.5" fill="#FFE8D6" stroke="#EABFA3" stroke-width="2" />
+              <g id="s4-hand">
+                <path d="M126 108 C142 96, 152 108, 144 122 C136 132, 122 126, 122 118 Z" fill="#FF9E80" opacity="0.85" stroke="#DF7A5B" stroke-width="2.5" />
+              </g>
+            </svg>
+          </div>
+
+          <div class="mt-2 flex items-center gap-2">
+            <span class="text-sm font-bold text-warmMuted">拍背進度：</span>
+            <div id="s4-dots" class="flex gap-1.5">
+              <span class="w-4 h-4 rounded-full bg-peachLight border border-peach transition-all"></span>
+              <span class="w-4 h-4 rounded-full bg-peachLight border border-peach transition-all"></span>
+              <span class="w-4 h-4 rounded-full bg-peachLight border border-peach transition-all"></span>
+              <span class="w-4 h-4 rounded-full bg-peachLight border border-peach transition-all"></span>
+              <span class="w-4 h-4 rounded-full bg-peachLight border border-peach transition-all"></span>
+            </div>
+            <span id="s4-countText" class="text-sm font-black text-peachDark">0 / 5</span>
+          </div>
+        </div>
+
+        <div class="text-center">
+          <button id="s4-patBtn" type="button" class="btn-primary font-black px-8 py-3.5 rounded-2xl text-lg inline-flex items-center gap-2">
+            <span>輕拍寶寶背部</span>
+            <span>🫧</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 步驟 2：最佳臥位複選題 -->
+      <div id="s4-stepB" class="hidden animate-fade-in">
+        <div class="bg-mintLight border border-mint/40 rounded-xl px-4 py-2 text-sm font-bold text-mintDark mb-4 inline-flex items-center gap-2">
+          <span>✔ 排氣完成！寶寶舒服地打了個小嗝～</span>
+        </div>
+
+        <h2 class="text-xl sm:text-2xl font-black text-warmText mb-2">步驟 2：選擇餐後最佳臥位（複選）</h2>
+        <p class="text-sm text-warmMuted mb-4">
+          餵食後，哪<strong>兩種</strong>臥位最能<strong>促進胃排空與降低胃殘餘量</strong>？
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-5" id="s4-posOptions">
+          <label class="flex items-center gap-3 bg-cream hover:bg-white rounded-2xl p-4 border-2 border-peachLight cursor-pointer transition-all">
+            <input type="checkbox" value="right" class="w-5 h-5 accent-mintDark rounded" />
+            <div>
+              <div class="font-black text-warmText">右側臥</div>
+              <div class="text-xs text-warmMuted">身體朝右側躺臥</div>
+            </div>
+          </label>
+
+          <label class="flex items-center gap-3 bg-cream hover:bg-white rounded-2xl p-4 border-2 border-peachLight cursor-pointer transition-all">
+            <input type="checkbox" value="prone" class="w-5 h-5 accent-mintDark rounded" />
+            <div>
+              <div class="font-black text-warmText">俯臥</div>
+              <div class="text-xs text-warmMuted">趴臥姿勢（需隨時留意呼吸）</div>
+            </div>
+          </label>
+
+          <label class="flex items-center gap-3 bg-cream hover:bg-white rounded-2xl p-4 border-2 border-peachLight cursor-pointer transition-all">
+            <input type="checkbox" value="flat" class="w-5 h-5 accent-peachDark rounded" />
+            <div>
+              <div class="font-black text-warmText">立即平躺</div>
+              <div class="text-xs text-warmMuted">喝完馬上平躺在床上</div>
+            </div>
+          </label>
+
+          <label class="flex items-center gap-3 bg-cream hover:bg-white rounded-2xl p-4 border-2 border-peachLight cursor-pointer transition-all">
+            <input type="checkbox" value="left" class="w-5 h-5 accent-peachDark rounded" />
+            <div>
+              <div class="font-black text-warmText">左側臥</div>
+              <div class="text-xs text-warmMuted">身體朝左側躺臥</div>
+            </div>
+          </label>
+        </div>
+
+        <div id="s4-warn" class="hidden mb-4 bg-amber-50 border border-amber-200 text-amber-800 text-sm font-medium rounded-xl px-4 py-2.5">
+          請至少勾選一個選項再送出答案喔！
+        </div>
+
+        <div id="s4-actions" class="text-center">
+          <button id="s4-submitBtn" type="button" class="btn-primary font-black px-8 py-3 rounded-2xl text-base">
+            送出答案
+          </button>
+        </div>
+
+        <div id="s4-feedback" class="hidden mt-5 animate-fade-in">
+          <div id="s4-resultBanner" class="rounded-2xl p-4 mb-4 text-sm sm:text-base font-bold"></div>
+          <div class="bg-cream rounded-2xl p-4 border-2 border-peachLight text-xs sm:text-sm text-warmText leading-relaxed mb-4 space-y-1.5">
+            <div><span class="font-black text-rose-600">⚠ 安全提醒：</span>切勿讓寶寶在喝完奶後<strong>「立即平躺」</strong>，以防溢奶、吐奶導致窒息的風險！</div>
+            <div><span class="font-black text-mintDark">✔ 最佳臥位：</span>餵食後，<strong>「右側臥」與「俯臥」</strong>最能促進胃排空與降低胃殘餘量；照護者務必隨時留意寶寶狀況，守護安全成長。</div>
+          </div>
+          <div class="text-center">
+            <button id="s4-finishBtn" type="button" class="btn-mint font-black px-8 py-3 rounded-2xl text-base inline-flex items-center gap-2">
+              <span>查看挑戰成績</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 結算頁面 ==================== -->
+    <section id="screen-result" class="hidden card-soft rounded-3xl p-6 sm:p-9 text-center animate-fade-in">
+      <div class="mx-auto w-24 h-24 rounded-full bg-peachLight border-4 border-white shadow-md flex items-center justify-center text-5xl mb-3 animate-float" id="res-emoji">
+        🏆
+      </div>
+
+      <p id="res-playerLine" class="text-xs font-bold text-warmMuted tracking-wider mb-1">挑戰完成！</p>
+      <h2 id="res-title" class="text-2xl sm:text-3xl font-black text-peachDark mb-3">滿分神隊友</h2>
+
+      <div class="inline-flex items-baseline gap-1 bg-mintLight border-2 border-mint/50 px-7 py-2.5 rounded-2xl mb-5">
+        <span class="text-sm font-bold text-mintDark">總分</span>
+        <span id="res-score" class="text-4xl sm:text-5xl font-black text-mintDark">100</span>
+        <span class="text-sm font-bold text-mintDark">/ 100 分</span>
+      </div>
+
+      <!-- 各關卡得分清單 -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-6 max-w-2xl mx-auto">
+        <div class="bg-cream rounded-xl p-3 border border-peachLight">
+          <div class="text-[11px] text-warmMuted font-bold">第 1 關・胃容量</div>
+          <div id="res-s1" class="text-lg font-black text-peachDark">25 / 25</div>
+        </div>
+        <div class="bg-cream rounded-xl p-3 border border-babyBlueLight">
+          <div class="text-[11px] text-warmMuted font-bold">第 2 關・奶嘴流速</div>
+          <div id="res-s2" class="text-lg font-black text-babyBlueDark">25 / 25</div>
+        </div>
+        <div class="bg-cream rounded-xl p-3 border border-mintLight">
+          <div class="text-[11px] text-warmMuted font-bold">第 3 關・餵食角度</div>
+          <div id="res-s3" class="text-lg font-black text-mintDark">25 / 25</div>
+        </div>
+        <div class="bg-cream rounded-xl p-3 border border-peachLight">
+          <div class="text-[11px] text-warmMuted font-bold">第 4 關・拍嗝臥位</div>
+          <div id="res-s4" class="text-lg font-black text-peachDark">25 / 25</div>
+        </div>
+      </div>
+
+      <!-- 傳送結果至 Google 試算表專區 -->
+      <div class="bg-babyBlueLight/60 border-2 border-babyBlue/50 rounded-2xl p-4 sm:p-5 text-left mb-7">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+          <h3 class="text-sm sm:text-base font-black text-babyBlueDark flex items-center gap-1.5">
+            <span>📊</span>
+            <span>傳送結果至 Google 試算表</span>
+          </h3>
+          <span id="res-sheetStatusBadge" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-white text-warmMuted border border-babyBlue/40">
+            尚未設定試算表
+          </span>
+        </div>
+
+        <label for="feedbackInput" class="block text-xs font-bold text-warmText mb-1.5">
+          對寶寶照護還有任何疑問或回饋嗎？（選填）
+        </label>
+        <textarea id="feedbackInput" rows="2" maxlength="300" placeholder="歡迎留下您的想法或照護疑問..."
+          class="w-full rounded-xl border-2 border-babyBlue/40 bg-white px-3.5 py-2 text-sm text-warmText focus:outline-none focus:border-babyBlueDark mb-3 resize-none"></textarea>
+
+        <!-- 狀態回饋訊息區 -->
+        <div id="uploadMsg" class="hidden rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-bold mb-3"></div>
+
+        <div class="flex flex-col sm:flex-row gap-2.5">
+          <button id="sendSheetBtn" type="button" class="btn-blue flex-1 font-black py-3 px-5 rounded-xl text-sm sm:text-base">
+            📤 將成績送出至 Google 試算表
+          </button>
+          <button id="downloadCsvBtn" type="button"
+            class="bg-white hover:bg-cream text-warmText border-2 border-[#DFD2C5] font-bold py-3 px-4 rounded-xl text-sm transition">
+            📥 下載 CSV 紀錄
+          </button>
+        </div>
+      </div>
+
+      <!-- 4 大衛教重點回顧 -->
+      <div class="text-left mb-7">
+        <h3 class="text-center text-base font-black text-warmText mb-3">防溢吐奶照護・4 大重點回顧</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="bg-cream rounded-2xl p-4 border-2 border-peachLight">
+            <div class="flex items-center gap-2 font-black text-peachDark text-sm mb-1">
+              <span>🍑</span><span>1. 胃容量與少量多餐</span>
+            </div>
+            <p class="text-xs text-warmMuted leading-relaxed">
+              第 1 天 5cc（龍眼）、第 4～5 天 25cc（荔枝）、第 7 天約 50cc（桃子）；2 歲前胃呈水平（牛角形），宜採少量多餐。
+            </p>
+          </div>
+          <div class="bg-cream rounded-2xl p-4 border-2 border-babyBlueLight">
+            <div class="flex items-center gap-2 font-black text-babyBlueDark text-sm mb-1">
+              <span>🍼</span><span>2. 合適奶嘴流速</span>
+            </div>
+            <p class="text-xs text-warmMuted leading-relaxed">
+              液體應穩定滴落、不快速大量流出。孔洞過大易嗆到或吸入過多氣體造成吐奶，可換小孔洞奶嘴頭改善。
+            </p>
+          </div>
+          <div class="bg-cream rounded-2xl p-4 border-2 border-mintLight">
+            <div class="flex items-center gap-2 font-black text-mintDark text-sm mb-1">
+              <span>📐</span><span>3. 餵食 45°～60° 一直線</span>
+            </div>
+            <p class="text-xs text-warmMuted leading-relaxed">
+              將床頭抬高 45～60 度呈頭高腳低，保持身體、頭部、肩呈一直線，有效降低胃食道逆流與嗆奶風險。
+            </p>
+          </div>
+          <div class="bg-cream rounded-2xl p-4 border-2 border-peachLight">
+            <div class="flex items-center gap-2 font-black text-peachDark text-sm mb-1">
+              <span>🫧</span><span>4. 拍嗝與右側臥／俯臥</span>
+            </div>
+            <p class="text-xs text-warmMuted leading-relaxed">
+              餵後輕拍背部幫助排氣，切勿立即平躺；右側臥與俯臥最能促進胃排空與降低胃殘餘量，並隨時留意寶寶狀況。
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <button id="replayBtn" type="button" class="btn-primary font-black text-base sm:text-lg px-9 py-3.5 rounded-2xl inline-flex items-center gap-2">
+        <span>🔄 再玩一次</span>
+      </button>
+
+      <p class="text-[11px] text-warmMuted mt-5">
+        資料參考：衛生福利部國民健康署、奇美醫院護理部電子報及相關嬰幼兒照護文獻
+      </p>
+    </section>
+  </div>
+
+  <!-- ==================== 試算表連線設定彈窗 ==================== -->
+  <div id="settingsModal" class="hidden fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 border-2 border-peachLight shadow-2xl animate-fade-in">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="text-lg font-black text-warmText flex items-center gap-2">
+          <span>⚙️</span>
+          <span>Google 試算表連線設定</span>
+        </h3>
+        <button id="closeSettingsBtn" type="button" class="w-8 h-8 rounded-full bg-cream hover:bg-peachLight text-warmMuted font-bold">✕</button>
+      </div>
+
+      <div id="modalConnBadge" class="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1 rounded-full mb-3 bg-amber-50 text-amber-700 border border-amber-200">
+        尚未設定連線網址
+      </div>
+
+      <p class="text-xs text-warmMuted leading-relaxed mb-3">
+        請貼上您部署好的 <strong>Google Apps Script 網頁應用程式網址</strong>（以 <code class="bg-cream px-1 rounded">https://script.google.com/macros/s/.../exec</code> 開頭）。設定會儲存在此瀏覽器中。
+      </p>
+
+      <label for="scriptUrlInput" class="block text-xs font-bold text-warmText mb-1">Apps Script 網址</label>
+      <input id="scriptUrlInput" type="url" placeholder="https://script.google.com/macros/s/....../exec"
+        class="w-full rounded-xl border-2 border-[#EADCD0] bg-cream px-3.5 py-2.5 text-xs sm:text-sm text-warmText focus:outline-none focus:border-babyBlueDark mb-3" />
+
+      <div id="settingsMsg" class="hidden text-xs font-bold rounded-xl px-3 py-2 mb-3"></div>
+
+      <div class="flex items-center justify-end gap-2">
+        <button id="clearUrlBtn" type="button" class="text-xs font-bold text-warmMuted hover:text-rose-600 px-3 py-2 rounded-xl transition">
+          清除設定
+        </button>
+        <button id="saveUrlBtn" type="button" class="btn-mint text-sm font-black px-5 py-2.5 rounded-xl">
+          儲存設定
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 遊戲與試算表串接邏輯 -->
+  <script>
+    // =========================================================================
+    // 管理者可直接在此填入部署好的 Google Apps Script 網頁應用程式網址（選填）
+    // =========================================================================
+    const DEFAULT_SCRIPT_URL = '';
+    const STORAGE_KEY = 'baby_care_gas_url';
+
+    // 遊戲狀態管理
+    const state = {
+      playerName: '匿名家長',
+      playerRole: '新手爸媽',
+      scores: {
+        stage1: 0,
+        stage2: 0,
+        stage3: 0,
+        stage4: 0
+      },
+      s1Done: false,
+      s2Done: false,
+      s3Done: false,
+      s4PatCount: 0,
+      s4Done: false,
+      hasUploaded: false
+    };
+
+    // 取得目前生效的 Apps Script URL
+    function getScriptUrl() {
+      const saved = (localStorage.getItem(STORAGE_KEY) || '').trim();
+      return saved || DEFAULT_SCRIPT_URL.trim();
+    }
+
+    // 更新連線狀態顯示（頂部按鈕綠點、設定彈窗、結算頁徽章）
+    function refreshConnectionUI() {
+      const url = getScriptUrl();
+      const isConnected = Boolean(url);
+      const dot = document.getElementById('connStatusDot');
+      const modalBadge = document.getElementById('modalConnBadge');
+      const resBadge = document.getElementById('res-sheetStatusBadge');
+
+      if (isConnected) {
+        dot.className = 'w-2 h-2 rounded-full bg-mint';
+        modalBadge.className = 'inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1 rounded-full mb-3 bg-mintLight text-mintDark border border-mint/40';
+        modalBadge.textContent = '● 已連線至 Google 試算表';
+        resBadge.className = 'text-[11px] font-bold px-2.5 py-1 rounded-full bg-mintLight text-mintDark border border-mint/40';
+        resBadge.textContent = '● 已連線';
+      } else {
+        dot.className = 'w-2 h-2 rounded-full bg-amber-400';
+        modalBadge.className = 'inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1 rounded-full mb-3 bg-amber-50 text-amber-700 border border-amber-200';
+        modalBadge.textContent = '○ 尚未設定連線網址';
+        resBadge.className = 'text-[11px] font-bold px-2.5 py-1 rounded-full bg-white text-amber-700 border border-amber-200';
+        resBadge.textContent = '○ 尚未設定';
+      }
+    }
+
+    // 計算總分與稱號
+    function getTotalScore() {
+      return state.scores.stage1 + state.scores.stage2 + state.scores.stage3 + state.scores.stage4;
+    }
+
+    function getTitleInfo(total) {
+      if (total >= 90) return { title: '滿分神隊友', emoji: '🏆' };
+      if (total >= 70) return { title: '暖心照護達人', emoji: '🌟' };
+      return { title: '潛力新手爸媽', emoji: '💪' };
+    }
+
+    // DOM 元素
+    const header = document.getElementById('gameHeader');
+    const stageLabel = document.getElementById('stageLabel');
+    const progressBar = document.getElementById('progressBar');
+    const scoreValue = document.getElementById('scoreValue');
+    const scoreValueMobile = document.getElementById('scoreValueMobile');
+    const screens = {
+      home: document.getElementById('screen-home'),
+      stage1: document.getElementById('screen-stage1'),
+      stage2: document.getElementById('screen-stage2'),
+      stage3: document.getElementById('screen-stage3'),
+      stage4: document.getElementById('screen-stage4'),
+      result: document.getElementById('screen-result')
+    };
+
+    function updateScoreUI() {
+      const total = getTotalScore();
+      scoreValue.textContent = total;
+      scoreValueMobile.textContent = total;
+    }
+
+    function showScreen(name) {
+      Object.values(screens).forEach(el => el.classList.add('hidden'));
+      screens[name].classList.remove('hidden');
+
+      if (name === 'home') {
+        header.classList.add('hidden');
+      } else {
+        header.classList.remove('hidden');
+        document.getElementById('headerPlayerInfo').textContent = `${state.playerName}（${state.playerRole}）`;
+        const map = {
+          stage1: ['第 1 關 / 共 4 關', '25%'],
+          stage2: ['第 2 關 / 共 4 關', '50%'],
+          stage3: ['第 3 關 / 共 4 關', '75%'],
+          stage4: ['第 4 關 / 共 4 關', '100%'],
+          result: ['挑戰完成！', '100%']
+        };
+        stageLabel.textContent = map[name][0];
+        progressBar.style.width = map[name][1];
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function resetGame() {
+      state.scores = { stage1: 0, stage2: 0, stage3: 0, stage4: 0 };
+      state.s1Done = false;
+      state.s2Done = false;
+      state.s3Done = false;
+      state.s4PatCount = 0;
+      state.s4Done = false;
+      state.hasUploaded = false;
+      updateScoreUI();
+
+      // 重置第 1 關
+      ['s1-day1', 's1-day45', 's1-day7'].forEach(id => {
+        const el = document.getElementById(id);
+        el.value = '';
+        el.disabled = false;
+      });
+      document.getElementById('s1-warn').classList.add('hidden');
+      document.getElementById('s1-actions').classList.remove('hidden');
+      document.getElementById('s1-feedback').classList.add('hidden');
+
+      // 重置第 2 關
+      document.querySelectorAll('.s2-card').forEach(btn => {
+        btn.disabled = false;
+        btn.classList.remove('border-mintDark', 'bg-mintLight', 'border-rose-400', 'bg-rose-50', 'opacity-60');
+        btn.classList.add('border-peachLight', 'bg-cream');
+      });
+      document.getElementById('s2-feedback').classList.add('hidden');
+
+      // 重置第 3 關
+      const slider = document.getElementById('s3-slider');
+      slider.value = 15;
+      slider.disabled = false;
+      updateBedAngle(15);
+      document.getElementById('s3-actions').classList.remove('hidden');
+      document.getElementById('s3-feedback').classList.add('hidden');
+
+      // 重置第 4 關
+      document.getElementById('s4-stepBadge').textContent = '步驟 1：拍嗝排氣';
+      document.getElementById('s4-stepA').classList.remove('hidden');
+      document.getElementById('s4-stepB').classList.add('hidden');
+      document.getElementById('s4-patBtn').disabled = false;
+      document.getElementById('s4-countText').textContent = '0 / 5';
+      document.querySelectorAll('#s4-dots span').forEach(dot => {
+        dot.classList.remove('bg-mint', 'border-mintDark', 'scale-110');
+        dot.classList.add('bg-peachLight', 'border-peach');
+      });
+      document.querySelectorAll('#s4-posOptions input[type="checkbox"]').forEach(cb => {
+        cb.checked = false;
+        cb.disabled = false;
+      });
+      document.getElementById('s4-warn').classList.add('hidden');
+      document.getElementById('s4-actions').classList.remove('hidden');
+      document.getElementById('s4-feedback').classList.add('hidden');
+
+      // 重置結算頁上傳區
+      document.getElementById('feedbackInput').value = '';
+      document.getElementById('feedbackInput').disabled = false;
+      document.getElementById('uploadMsg').classList.add('hidden');
+      const sendBtn = document.getElementById('sendSheetBtn');
+      sendBtn.disabled = false;
+      sendBtn.textContent = '📤 將成績送出至 Google 試算表';
+    }
+
+    // ==================== 首頁身分別選擇與開始 ====================
+    document.querySelectorAll('.role-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.playerRole = btn.dataset.role;
+        document.querySelectorAll('.role-btn').forEach(b => {
+          b.className = 'role-btn px-3 py-2 rounded-xl text-xs font-bold border-2 border-[#EADCD0] bg-white text-warmMuted hover:border-peach/60 transition';
+        });
+        btn.className = 'role-btn px-3 py-2 rounded-xl text-xs font-bold border-2 border-peach bg-peachLight text-peachDark transition';
+      });
+    });
+
+    document.getElementById('startGameBtn').addEventListener('click', () => {
+      const rawName = document.getElementById('playerNameInput').value.trim();
+      state.playerName = rawName || '匿名家長';
+      resetGame();
+      showScreen('stage1');
+    });
+
+    document.getElementById('homeBtn').addEventListener('click', () => showScreen('home'));
+    document.getElementById('replayBtn').addEventListener('click', () => {
+      resetGame();
+      showScreen('stage1');
+    });
+
+    // ==================== 第 1 關邏輯 ====================
+    document.getElementById('s1-submitBtn').addEventListener('click', () => {
+      if (state.s1Done) return;
+      const d1 = document.getElementById('s1-day1').value;
+      const d45 = document.getElementById('s1-day45').value;
+      const d7 = document.getElementById('s1-day7').value;
+      const warn = document.getElementById('s1-warn');
+
+      if (!d1 || !d45 || !d7) {
+        warn.classList.remove('hidden');
+        return;
+      }
+      warn.classList.add('hidden');
+      state.s1Done = true;
+
+      let correctCount = 0;
+      if (d1 === '5') correctCount++;
+      if (d45 === '25') correctCount++;
+      if (d7 === '50') correctCount++;
+
+      // 計分：全對 25、對 2 題 15、對 1 題 10、全錯 0
+      const scoreMap = { 3: 25, 2: 15, 1: 10, 0: 0 };
+      const gained = scoreMap[correctCount];
+      state.scores.stage1 = gained;
+      updateScoreUI();
+
+      ['s1-day1', 's1-day45', 's1-day7'].forEach(id => (document.getElementById(id).disabled = true));
+      document.getElementById('s1-actions').classList.add('hidden');
+
+      const banner = document.getElementById('s1-resultBanner');
+      if (correctCount === 3) {
+        banner.className = 'rounded-2xl p-4 mb-4 font-bold text-sm sm:text-base bg-mintLight border-2 border-mint/50 text-mintDark';
+        banner.textContent = `🎉 太棒了！全部配對正確（+${gained} 分）：第 1 天龍眼 5cc、第 4～5 天荔枝 25cc、第 7 天桃子 50cc。`;
+      } else {
+        banner.className = 'rounded-2xl p-4 mb-4 font-bold text-sm sm:text-base bg-amber-50 border-2 border-amber-300 text-amber-800';
+        banner.textContent = `答對了 ${correctCount} / 3 題（+${gained} 分）！正確配對為：第 1 天龍眼（5cc）、第 4～5 天荔枝（25cc）、第 7 天桃子（50cc）。`;
+      }
+      document.getElementById('s1-feedback').classList.remove('hidden');
+    });
+
+    document.getElementById('s1-nextBtn').addEventListener('click', () => showScreen('stage2'));
+
+    // ==================== 第 2 關邏輯 ====================
+    document.querySelectorAll('.s2-card').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (state.s2Done) return;
+        state.s2Done = true;
+
+        const choice = btn.dataset.choice;
+        const isCorrect = choice === 'B';
+        state.scores.stage2 = isCorrect ? 25 : 0;
+        updateScoreUI();
+
+        document.querySelectorAll('.s2-card').forEach(card => {
+          card.disabled = true;
+          card.classList.remove('border-peachLight', 'bg-cream');
+          if (card.dataset.choice === 'B') {
+            card.classList.add('border-mintDark', 'bg-mintLight');
+          } else if (card === btn && !isCorrect) {
+            card.classList.add('border-rose-400', 'bg-rose-50');
+          } else {
+            card.classList.add('border-peachLight', 'bg-cream', 'opacity-60');
+          }
+        });
+
+        const banner = document.getElementById('s2-resultBanner');
+        if (isCorrect) {
+          banner.className = 'rounded-2xl p-4 mb-4 font-bold text-sm sm:text-base bg-mintLight border-2 border-mint/50 text-mintDark';
+          banner.textContent = '🎉 答對了（+25 分）！「選項 B：孔洞合適」能穩定一滴一滴落下，不快速大量流出，最安全！';
+        } else if (choice === 'C') {
+          banner.className = 'rounded-2xl p-4 mb-4 font-bold text-sm sm:text-base bg-rose-50 border-2 border-rose-300 text-rose-700';
+          banner.textContent = '😅 選錯囉（+0 分）！「孔洞過大」如水柱流出，易讓寶寶嗆奶或吸入過多氣體造成吐奶。正確答案為選項 B。';
+        } else {
+          banner.className = 'rounded-2xl p-4 mb-4 font-bold text-sm sm:text-base bg-amber-50 border-2 border-amber-300 text-amber-800';
+          banner.textContent = '😅 差一點點（+0 分）！「孔洞過小」久久才滴一滴，寶寶吸吮費力易疲累。正確答案為選項 B。';
+        }
+        document.getElementById('s2-feedback').classList.remove('hidden');
+      });
+    });
+
+    document.getElementById('s2-nextBtn').addEventListener('click', () => showScreen('stage3'));
+
+    // ==================== 第 3 關邏輯 ====================
+    const s3Slider = document.getElementById('s3-slider');
+    const s3AngleText = document.getElementById('s3-angleText');
+    const s3BedGroup = document.getElementById('s3-bedGroup');
+
+    function updateBedAngle(angle) {
+      s3AngleText.textContent = `${angle}°`;
+      s3BedGroup.setAttribute('transform', `rotate(${-angle} 120 175)`);
+      if (angle >= 45 && angle <= 60) {
+        s3AngleText.className = 'text-2xl font-black text-mintDark leading-tight';
+      } else if (angle < 30) {
+        s3AngleText.className = 'text-2xl font-black text-rose-500 leading-tight';
+      } else {
+        s3AngleText.className = 'text-2xl font-black text-peachDark leading-tight';
+      }
+    }
+
+    s3Slider.addEventListener('input', e => updateBedAngle(Number(e.target.value)));
+
+    document.getElementById('s3-confirmBtn').addEventListener('click', () => {
+      if (state.s3Done) return;
+      state.s3Done = true;
+      s3Slider.disabled = true;
+      document.getElementById('s3-actions').classList.add('hidden');
+
+      const angle = Number(s3Slider.value);
+      const banner = document.getElementById('s3-resultBanner');
+
+      if (angle >= 45 && angle <= 60) {
+        state.scores.stage3 = 25;
+        updateScoreUI();
+        banner.className = 'rounded-2xl p-4 mb-4 font-bold text-sm sm:text-base bg-mintLight border-2 border-mint/50 text-mintDark';
+        banner.textContent = `🎉 角度完美（+25 分）！${angle}° 落在 45°～60° 黃金防逆流角度，頭高腳低最安全！`;
+      } else if (angle < 45) {
+        state.scores.stage3 = 0;
+        banner.className = 'rounded-2xl p-4 mb-4 font-bold text-sm sm:text-base bg-rose-50 border-2 border-rose-300 text-rose-700';
+        banner.textContent = `⚠ 目前為 ${angle}°（+0 分）：太過平躺，容易引發胃食道逆流或嗆奶！建議抬高至 45°～60°。`;
+      } else {
+        state.scores.stage3 = 0;
+        banner.className = 'rounded-2xl p-4 mb-4 font-bold text-sm sm:text-base bg-amber-50 border-2 border-amber-300 text-amber-800';
+        banner.textContent = `⚠ 目前為 ${angle}°（+0 分）：角度過於直挺！建議調整在 45°～60° 之間最舒適安全。`;
+      }
+      document.getElementById('s3-feedback').classList.remove('hidden');
+    });
+
+    document.getElementById('s3-nextBtn').addEventListener('click', () => showScreen('stage4'));
+
+    // ==================== 第 4 關邏輯 ====================
+    function handlePatBaby() {
+      if (state.s4PatCount >= 5) return;
+      state.s4PatCount++;
+
+      // 手部輕拍 + 寶寶微震動回饋
+      const hand = document.getElementById('s4-hand');
+      const babyWrap = document.getElementById('s4-babyWrap');
+      hand.classList.remove('animate-pat');
+      babyWrap.classList.remove('animate-shake');
+      void hand.offsetWidth;
+      hand.classList.add('animate-pat');
+      babyWrap.classList.add('animate-shake');
+
+      // 裝置若支援震動則給予輕微觸覺回饋
+      if (navigator.vibrate) navigator.vibrate(25);
+
+      // 產生氣泡往上飄散
+      const layer = document.getElementById('s4-bubbleLayer');
+      for (let i = 0; i < 2; i++) {
+        const bubble = document.createElement('div');
+        const offsetX = Math.floor(Math.random() * 54) - 27;
+        bubble.className = 'burp-bubble absolute w-6 h-6 rounded-full bg-babyBlue/70 border-2 border-white shadow-sm flex items-center justify-center text-[10px] text-white font-bold';
+        bubble.style.setProperty('--bx', `${offsetX}px`);
+        bubble.style.left = `calc(50% + ${Math.floor(Math.random() * 24) - 12}px)`;
+        bubble.style.top = '48%';
+        bubble.textContent = '○';
+        layer.appendChild(bubble);
+        setTimeout(() => bubble.remove(), 1150);
+      }
+
+      const dots = document.querySelectorAll('#s4-dots span');
+      dots[state.s4PatCount - 1].classList.remove('bg-peachLight', 'border-peach');
+      dots[state.s4PatCount - 1].classList.add('bg-mint', 'border-mintDark', 'scale-110');
+      document.getElementById('s4-countText').textContent = `${state.s4PatCount} / 5`;
+
+      if (state.s4PatCount === 5) {
+        document.getElementById('s4-patBtn').disabled = true;
+        setTimeout(() => {
+          document.getElementById('s4-stepA').classList.add('hidden');
+          document.getElementById('s4-stepB').classList.remove('hidden');
+          document.getElementById('s4-stepBadge').textContent = '步驟 2：選擇最佳臥位';
+        }, 680);
+      }
+    }
+
+    document.getElementById('s4-patBtn').addEventListener('click', handlePatBaby);
+    document.getElementById('s4-babyWrap').addEventListener('click', handlePatBaby);
+
+    document.getElementById('s4-submitBtn').addEventListener('click', () => {
+      if (state.s4Done) return;
+      const checkboxes = Array.from(document.querySelectorAll('#s4-posOptions input[type="checkbox"]'));
+      const selected = checkboxes.filter(cb => cb.checked).map(cb => cb.value);
+      const warn = document.getElementById('s4-warn');
+
+      if (selected.length === 0) {
+        warn.classList.remove('hidden');
+        return;
+      }
+      warn.classList.add('hidden');
+      state.s4Done = true;
+
+      checkboxes.forEach(cb => (cb.disabled = true));
+      document.getElementById('s4-actions').classList.add('hidden');
+
+      const hasRight = selected.includes('right');
+      const hasProne = selected.includes('prone');
+      const hasWrong = selected.includes('flat') || selected.includes('left');
+
+      const banner = document.getElementById('s4-resultBanner');
+      if (hasRight && hasProne && !hasWrong) {
+        state.scores.stage4 = 25;
+        banner.className = 'rounded-2xl p-4 mb-4 font-bold text-sm sm:text-base bg-mintLight border-2 border-mint/50 text-mintDark';
+        banner.textContent = '🎉 完全正確（+25 分）！「右側臥」與「俯臥」最能促進胃排空與降低胃殘餘量！';
+      } else if ((hasRight || hasProne) && !hasWrong) {
+        state.scores.stage4 = 15;
+        banner.className = 'rounded-2xl p-4 mb-4 font-bold text-sm sm:text-base bg-amber-50 border-2 border-amber-300 text-amber-800';
+        banner.textContent = '👍 答對一個（+15 分）！「右側臥」與「俯臥」兩者皆是餐後促進胃排空的最佳臥位喔！';
+      } else {
+        state.scores.stage4 = 0;
+        banner.className = 'rounded-2xl p-4 mb-4 font-bold text-sm sm:text-base bg-rose-50 border-2 border-rose-300 text-rose-700';
+        banner.textContent = '😅 答錯囉（+0 分）！正確答案是「右側臥」與「俯臥」，切勿讓寶寶立即平躺喔！';
+      }
+      updateScoreUI();
+      document.getElementById('s4-feedback').classList.remove('hidden');
+    });
+
+    // ==================== 結算頁面 ====================
+    document.getElementById('s4-finishBtn').addEventListener('click', () => {
+      const total = getTotalScore();
+      const { title, emoji } = getTitleInfo(total);
+
+      document.getElementById('res-playerLine').textContent = `${state.playerName}（${state.playerRole}）挑戰完成！您獲得的稱號是`;
+      document.getElementById('res-title').textContent = title;
+      document.getElementById('res-emoji').textContent = emoji;
+      document.getElementById('res-score').textContent = total;
+      document.getElementById('res-s1').textContent = `${state.scores.stage1} / 25`;
+      document.getElementById('res-s2').textContent = `${state.scores.stage2} / 25`;
+      document.getElementById('res-s3').textContent = `${state.scores.stage3} / 25`;
+      document.getElementById('res-s4').textContent = `${state.scores.stage4} / 25`;
+
+      refreshConnectionUI();
+      showScreen('result');
+    });
+
+    // 組合送出資料 JSON
+    function buildPayload() {
+      const totalScore = getTotalScore();
+      const { title: earnedTitle } = getTitleInfo(totalScore);
+      const feedbackText = document.getElementById('feedbackInput').value.trim();
+
+      return {
+        timestamp: new Date().toLocaleString('zh-TW', { hour12: false }),
+        playerName: state.playerName || '匿名家長',
+        role: state.playerRole,
+        totalScore: totalScore,
+        title: earnedTitle,
+        stage1Score: state.scores.stage1,
+        stage2Score: state.scores.stage2,
+        stage3Score: state.scores.stage3,
+        stage4Score: state.scores.stage4,
+        feedback: feedbackText
+      };
+    }
+
+    // 傳送至 Google 試算表
+    document.getElementById('sendSheetBtn').addEventListener('click', async () => {
+      const msgEl = document.getElementById('uploadMsg');
+      const sendBtn = document.getElementById('sendSheetBtn');
+
+      if (state.hasUploaded) return;
+
+      const url = getScriptUrl();
+      if (!url) {
+        msgEl.className = 'rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-bold mb-3 bg-amber-50 border border-amber-300 text-amber-800';
+        msgEl.textContent = '⚠ 尚未設定試算表連線網址！請先點擊右上角「⚙️ 試算表連線設定」貼上您的 Apps Script 網址。';
+        msgEl.classList.remove('hidden');
+        return;
+      }
+
+      const payload = buildPayload();
+      sendBtn.disabled = true;
+      sendBtn.textContent = '⏳ 傳送中，請稍候...';
+      msgEl.className = 'rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-bold mb-3 bg-white border border-babyBlue/50 text-babyBlueDark';
+      msgEl.textContent = '正在將挑戰紀錄寫入 Google 試算表...';
+      msgEl.classList.remove('hidden');
+
+      try {
+        await fetch(url, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+
+        state.hasUploaded = true;
+        document.getElementById('feedbackInput').disabled = true;
+        sendBtn.textContent = '✔ 已送出至 Google 試算表';
+        msgEl.className = 'rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-bold mb-3 bg-mintLight border border-mint/50 text-mintDark';
+        msgEl.textContent = '🎉 成績已成功送出至 Google 試算表！感謝您的參與與回饋。';
+      } catch (err) {
+        sendBtn.disabled = false;
+        sendBtn.textContent = '📤 重新送出至 Google 試算表';
+        msgEl.className = 'rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-bold mb-3 bg-rose-50 border border-rose-300 text-rose-700';
+        msgEl.textContent = '❌ 傳送失敗，請確認網路連線或 Apps Script 網址是否正確，也可改用「下載 CSV 紀錄」。';
+      }
+    });
+
+    // 下載 CSV 紀錄（含 UTF-8 BOM）
+    document.getElementById('downloadCsvBtn').addEventListener('click', () => {
+      const p = buildPayload();
+      const headers = ['時間', '參與者姓名', '身分別', '總分', '稱號', '第1關得分', '第2關得分', '第3關得分', '第4關得分', '疑問與回饋'];
+      const row = [
+        p.timestamp,
+        p.playerName,
+        p.role,
+        p.totalScore,
+        p.title,
+        p.stage1Score,
+        p.stage2Score,
+        p.stage3Score,
+        p.stage4Score,
+        p.feedback
+      ].map(val => `"${String(val).replace(/"/g, '""')}"`);
+
+      const csvContent = '\uFEFF' + headers.join(',') + '\n' + row.join(',') + '\n';
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = `寶寶防溢吐奶照護成績_${p.playerName}.csv`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(link.href);
+    });
+
+    // ==================== 設定彈窗邏輯 ====================
+    const settingsModal = document.getElementById('settingsModal');
+    const scriptUrlInput = document.getElementById('scriptUrlInput');
+    const settingsMsg = document.getElementById('settingsMsg');
+
+    document.getElementById('openSettingsBtn').addEventListener('click', () => {
+      scriptUrlInput.value = getScriptUrl();
+      settingsMsg.classList.add('hidden');
+      refreshConnectionUI();
+      settingsModal.classList.remove('hidden');
+    });
+
+    document.getElementById('closeSettingsBtn').addEventListener('click', () => {
+      settingsModal.classList.add('hidden');
+    });
+
+    settingsModal.addEventListener('click', e => {
+      if (e.target === settingsModal) settingsModal.classList.add('hidden');
+    });
+
+    document.getElementById('saveUrlBtn').addEventListener('click', () => {
+      const val = scriptUrlInput.value.trim();
+      if (!val || !val.startsWith('https://')) {
+        settingsMsg.className = 'text-xs font-bold rounded-xl px-3 py-2 mb-3 bg-rose-50 text-rose-700 border border-rose-200';
+        settingsMsg.textContent = '請輸入有效的 https:// 開頭 Apps Script 網址。';
+        settingsMsg.classList.remove('hidden');
+        return;
+      }
+      localStorage.setItem(STORAGE_KEY, val);
+      refreshConnectionUI();
+      settingsMsg.className = 'text-xs font-bold rounded-xl px-3 py-2 mb-3 bg-mintLight text-mintDark border border-mint/40';
+      settingsMsg.textContent = '✔ 已儲存設定並完成連線！';
+      settingsMsg.classList.remove('hidden');
+    });
+
+    document.getElementById('clearUrlBtn').addEventListener('click', () => {
+      localStorage.removeItem(STORAGE_KEY);
+      scriptUrlInput.value = DEFAULT_SCRIPT_URL;
+      refreshConnectionUI();
+      settingsMsg.className = 'text-xs font-bold rounded-xl px-3 py-2 mb-3 bg-amber-50 text-amber-800 border border-amber-200';
+      settingsMsg.textContent = '已清除瀏覽器儲存的網址。';
+      settingsMsg.classList.remove('hidden');
+    });
+
+    // 初始化連線狀態
+    refreshConnectionUI();
+  </script>
+</body>
+</html>
