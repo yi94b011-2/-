@@ -1,0 +1,1478 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>《寶寶防溢吐奶照護大挑戰》管理員後台</title>
+  <style>
+    /* =========================================================================
+       設計系統與配色變數（溫馨醫療衛教風格）
+       ========================================================================= */
+    :root {
+      --bg-cream: #FFFBF7;
+      --surface-white: #FFFFFF;
+      --surface-soft: #FFF5EC;
+      --border-warm: #EFE3D8;
+      --text-main: #37474F;
+      --text-muted: #78909C;
+
+      --peach: #FF8A65;
+      --peach-dark: #E66A45;
+      --peach-light: #FFF0EA;
+
+      --mint: #4DB6AC;
+      --mint-dark: #2E8B82;
+      --mint-light: #E8F6F4;
+
+      --blue: #64B5F6;
+      --blue-dark: #2B82C9;
+      --blue-light: #EBF5FE;
+
+      --amber-bg: #FFF8E1;
+      --amber-text: #B26A00;
+      --rose-bg: #FFEBEE;
+      --rose-text: #C62828;
+
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --shadow-card: 0 6px 24px rgba(55, 71, 79, 0.06);
+      --shadow-btn: 0 4px 12px rgba(55, 71, 79, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* =========================================================================
+       共用按鈕與表單元件
+       ========================================================================= */
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.2s ease, opacity 0.2s ease;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .btn-peach {
+      background: linear-gradient(135deg, #FF9E80, var(--peach));
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(255, 138, 101, 0.3);
+    }
+    .btn-peach:hover {
+      background: linear-gradient(135deg, var(--peach), var(--peach-dark));
+    }
+
+    .btn-mint {
+      background: linear-gradient(135deg, #64C7BE, var(--mint));
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(77, 182, 172, 0.28);
+    }
+    .btn-mint:hover {
+      background: linear-gradient(135deg, var(--mint), var(--mint-dark));
+    }
+
+    .btn-blue {
+      background: linear-gradient(135deg, #7DC2FA, var(--blue));
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(100, 181, 246, 0.28);
+    }
+    .btn-blue:hover {
+      background: linear-gradient(135deg, var(--blue), var(--blue-dark));
+    }
+
+    .btn-soft {
+      background: var(--surface-soft);
+      color: var(--text-main);
+      border: 1.5px solid var(--border-warm);
+    }
+    .btn-soft:hover {
+      background: var(--peach-light);
+      border-color: var(--peach);
+    }
+
+    .btn-danger-soft {
+      background: var(--rose-bg);
+      color: var(--rose-text);
+      border: 1.5px solid #FFCDD2;
+    }
+    .btn-danger-soft:hover {
+      background: #FFCDD2;
+    }
+
+    .btn-danger {
+      background: var(--rose-text);
+      color: #FFFFFF;
+    }
+    .btn-danger:hover {
+      background: #B71C1C;
+    }
+
+    input[type="text"],
+    input[type="password"],
+    input[type="url"],
+    select {
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--text-main);
+      background: var(--bg-cream);
+      border: 1.5px solid var(--border-warm);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    input:focus,
+    select:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(100, 181, 246, 0.2);
+      background: #FFFFFF;
+    }
+
+    /* =========================================================================
+       登入畫面
+       ========================================================================= */
+    .login-wrapper {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: radial-gradient(circle at top right, #FFF0EA 0%, var(--bg-cream) 45%, #E8F6F4 100%);
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--surface-white);
+      border-radius: 28px;
+      padding: 36px 30px;
+      box-shadow: 0 16px 40px rgba(55, 71, 79, 0.08);
+      border: 2px solid var(--peach-light);
+      text-align: center;
+      animation: fadeInUp 0.35s ease;
+    }
+
+    .login-icon {
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 16px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, var(--peach-light), var(--mint-light));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+    }
+
+    .login-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    .login-subtitle {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    .login-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      text-align: left;
+    }
+
+    .login-hint {
+      font-size: 12px;
+      color: var(--text-muted);
+      text-align: center;
+      margin-top: 14px;
+    }
+
+    /* =========================================================================
+       頂部導覽列與主容器
+       ========================================================================= */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1.5px solid var(--border-warm);
+      padding: 14px 20px;
+    }
+
+    .navbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--peach-light), var(--blue-light));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.3;
+    }
+
+    .brand p {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .main-container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 16px 56px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    /* =========================================================================
+       卡片與區塊標題
+       ========================================================================= */
+    .card {
+      background: var(--surface-white);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      border: 1.5px solid var(--border-warm);
+      box-shadow: var(--shadow-card);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-size: 17px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-main);
+    }
+
+    /* =========================================================================
+       1. KPI 數據卡片
+       ========================================================================= */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .kpi-card {
+      background: var(--surface-white);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      border: 1.5px solid var(--border-warm);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .kpi-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+    }
+    .kpi-card.peach::before { background: var(--peach); }
+    .kpi-card.blue::before { background: var(--blue); }
+    .kpi-card.mint::before { background: var(--mint); }
+    .kpi-card.warm::before { background: linear-gradient(90deg, var(--peach), var(--mint)); }
+
+    .kpi-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .kpi-value {
+      font-size: 30px;
+      font-weight: 900;
+      line-height: 1.2;
+    }
+
+    .kpi-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* =========================================================================
+       2. 圖表區（各關卡平均分 + 身分別分佈）
+       ========================================================================= */
+    .charts-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 18px;
+    }
+
+    .bar-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .bar-item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 13px;
+      margin-bottom: 6px;
+    }
+
+    .bar-item-name {
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .bar-item-val {
+      font-weight: 800;
+      color: var(--text-muted);
+    }
+
+    .bar-track {
+      width: 100%;
+      height: 12px;
+      background: #F4ECE4;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      width: 0%;
+    }
+
+    .role-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .role-box {
+      background: var(--bg-cream);
+      border: 1.5px solid var(--border-warm);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .role-box-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .role-box-count {
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--text-main);
+    }
+
+    /* =========================================================================
+       3. Google 試算表設定與程式碼折疊區
+       ========================================================================= */
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .status-connected {
+      background: var(--mint-light);
+      color: var(--mint-dark);
+      border: 1px solid rgba(77, 182, 172, 0.4);
+    }
+
+    .status-disconnected {
+      background: #F1F5F8;
+      color: var(--text-muted);
+      border: 1px solid #DCE4EA;
+    }
+
+    .url-row {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .url-row input {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .banner {
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .banner-success {
+      background: var(--mint-light);
+      color: var(--mint-dark);
+      border: 1px solid rgba(77, 182, 172, 0.35);
+    }
+    .banner-error {
+      background: var(--rose-bg);
+      color: var(--rose-text);
+      border: 1px solid #FFCDD2;
+    }
+    .banner-warn {
+      background: var(--amber-bg);
+      color: var(--amber-text);
+      border: 1px solid #FFE082;
+    }
+    .banner-info {
+      background: var(--blue-light);
+      color: var(--blue-dark);
+      border: 1px solid rgba(100, 181, 246, 0.4);
+    }
+
+    details.gas-details {
+      background: var(--bg-cream);
+      border: 1.5px solid var(--border-warm);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+
+    details.gas-details summary {
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text-main);
+      user-select: none;
+    }
+
+    .gas-steps {
+      margin: 12px 0;
+      padding-left: 20px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .gas-steps li {
+      margin-bottom: 4px;
+    }
+
+    .code-wrapper {
+      position: relative;
+    }
+
+    pre.code-block {
+      background: #263238;
+      color: #ECEFF1;
+      padding: 16px;
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      line-height: 1.55;
+      overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    /* =========================================================================
+       4. 學習成效紀錄總表
+       ========================================================================= */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+      align-items: center;
+    }
+
+    .filter-bar input {
+      flex: 1;
+      min-width: 180px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1.5px solid var(--border-warm);
+      border-radius: var(--radius-md);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      background: #FFFFFF;
+    }
+
+    thead th {
+      background: var(--bg-cream);
+      color: var(--text-muted);
+      font-weight: 800;
+      text-align: left;
+      padding: 12px 12px;
+      border-bottom: 1.5px solid var(--border-warm);
+      white-space: nowrap;
+    }
+
+    tbody td {
+      padding: 11px 12px;
+      border-bottom: 1px solid #F4ECE4;
+      white-space: nowrap;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background: #FFFDFB;
+    }
+
+    .text-center { text-align: center; }
+
+    .badge-sync {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+    .badge-synced {
+      background: var(--mint-light);
+      color: var(--mint-dark);
+    }
+    .badge-unsynced {
+      background: var(--amber-bg);
+      color: var(--amber-text);
+    }
+
+    .score-highlight {
+      font-weight: 900;
+      color: var(--peach-dark);
+    }
+
+    /* =========================================================================
+       5. 系統安全設定
+       ========================================================================= */
+    .pwd-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    /* =========================================================================
+       自訂確認彈窗（取代 confirm）
+       ========================================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(55, 71, 79, 0.45);
+      backdrop-filter: blur(3px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+
+    .modal-box {
+      background: #FFFFFF;
+      border-radius: 22px;
+      max-width: 400px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.16);
+      border: 2px solid #FFCDD2;
+      animation: fadeInUp 0.2s ease;
+    }
+
+    .modal-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--rose-text);
+      margin-bottom: 8px;
+    }
+
+    .modal-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+      line-height: 1.6;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* =========================================================================
+       RWD 響應式斷點
+       ========================================================================= */
+    @media (max-width: 900px) {
+      .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .charts-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .url-row,
+      .pwd-grid {
+        flex-direction: column;
+        grid-template-columns: 1fr;
+      }
+      .brand h1 {
+        font-size: 15px;
+      }
+      .card {
+        padding: 16px;
+      }
+      .kpi-value {
+        font-size: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== 1. 管理員登入畫面 ==================== -->
+  <section id="loginView" class="login-wrapper">
+    <div class="login-card">
+      <div class="login-icon">🍼</div>
+      <h1 class="login-title">《寶寶防溢吐奶照護大挑戰》</h1>
+      <p class="login-subtitle">管理員成效統計與試算表同步後台</p>
+
+      <div id="loginError" class="banner banner-error hidden">密碼錯誤，請重新輸入。</div>
+
+      <form id="loginForm" class="login-form">
+        <label for="loginPwdInput" style="font-size:13px;font-weight:700;">管理員密碼</label>
+        <input id="loginPwdInput" type="password" placeholder="請輸入管理員密碼" autocomplete="current-password" required />
+        <button type="submit" class="btn btn-peach" style="width:100%;padding:12px;">
+          🔓 登入管理員後台
+        </button>
+      </form>
+
+      <p class="login-hint">預設管理員密碼：<strong>1234</strong>（登入後可於安全設定中修改）</p>
+    </div>
+  </section>
+
+  <!-- ==================== 2. 管理員後台主畫面 ==================== -->
+  <div id="adminView" class="hidden">
+    <!-- 頂部導覽列 -->
+    <header class="navbar">
+      <div class="navbar-inner">
+        <div class="brand">
+          <div class="brand-badge">🛠️</div>
+          <div>
+            <h1>《寶寶防溢吐奶照護大挑戰》管理員後台</h1>
+            <p>親職衛教學習成效分析・Google 試算表雙向同步</p>
+          </div>
+        </div>
+        <button id="logoutBtn" type="button" class="btn btn-danger-soft">
+          🚪 登出
+        </button>
+      </div>
+    </header>
+
+    <main class="main-container">
+
+      <!-- (A) 成效統計儀表板：4 張重點 KPI 卡片 -->
+      <section aria-label="重點數據統計">
+        <div class="kpi-grid">
+          <div class="kpi-card peach">
+            <span class="kpi-label">總作答人次</span>
+            <span id="kpiTotal" class="kpi-value" style="color:var(--peach-dark);">0</span>
+            <span class="kpi-sub">本機與同步彙整筆數</span>
+          </div>
+          <div class="kpi-card blue">
+            <span class="kpi-label">平均總分</span>
+            <span id="kpiAvg" class="kpi-value" style="color:var(--blue-dark);">0</span>
+            <span class="kpi-sub">滿分 100 分</span>
+          </div>
+          <div class="kpi-card mint">
+            <span class="kpi-label">優良率（≥80分）</span>
+            <span id="kpiExcellent" class="kpi-value" style="color:var(--mint-dark);">0%</span>
+            <span id="kpiExcellentSub" class="kpi-sub">0 人達優良標準</span>
+          </div>
+          <div class="kpi-card warm">
+            <span class="kpi-label">已同步至試算表</span>
+            <span id="kpiSynced" class="kpi-value" style="color:var(--text-main);">0</span>
+            <span id="kpiUnsyncedSub" class="kpi-sub">尚有 0 筆未同步</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- (B) 視覺化分析：各關卡平均分 & 身分別分佈 -->
+      <section class="charts-grid">
+        <!-- 各關卡平均得分長條圖 -->
+        <div class="card">
+          <div class="section-header">
+            <h2 class="section-title">📊 各關卡平均得分（滿分 25 分）</h2>
+          </div>
+          <div class="bar-list">
+            <div>
+              <div class="bar-item-header">
+                <span class="bar-item-name">第 1 關：新生兒胃容量</span>
+                <span id="barVal1" class="bar-item-val">0.0 / 25</span>
+              </div>
+              <div class="bar-track">
+                <div id="barFill1" class="bar-fill" style="background:linear-gradient(90deg,#FFAB91,var(--peach));"></div>
+              </div>
+            </div>
+            <div>
+              <div class="bar-item-header">
+                <span class="bar-item-name">第 2 關：奶嘴流速</span>
+                <span id="barVal2" class="bar-item-val">0.0 / 25</span>
+              </div>
+              <div class="bar-track">
+                <div id="barFill2" class="bar-fill" style="background:linear-gradient(90deg,#90CAF9,var(--blue));"></div>
+              </div>
+            </div>
+            <div>
+              <div class="bar-item-header">
+                <span class="bar-item-name">第 3 關：45-60度餵食角度</span>
+                <span id="barVal3" class="bar-item-val">0.0 / 25</span>
+              </div>
+              <div class="bar-track">
+                <div id="barFill3" class="bar-fill" style="background:linear-gradient(90deg,#80CBC4,var(--mint));"></div>
+              </div>
+            </div>
+            <div>
+              <div class="bar-item-header">
+                <span class="bar-item-name">第 4 關：拍嗝與最佳臥位</span>
+                <span id="barVal4" class="bar-item-val">0.0 / 25</span>
+              </div>
+              <div class="bar-track">
+                <div id="barFill4" class="bar-fill" style="background:linear-gradient(90deg,#FFCC80,#FFA726);"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 參與者身分別分佈 -->
+        <div class="card">
+          <div class="section-header">
+            <h2 class="section-title">👨‍👩‍👧 參與者身分別分佈</h2>
+          </div>
+          <div class="role-grid" id="roleStatsGrid">
+            <!-- 由 JS 動態渲染 -->
+          </div>
+        </div>
+      </section>
+
+      <!-- (C) Google 試算表雙向連線與設定區 -->
+      <section class="card">
+        <div class="section-header">
+          <h2 class="section-title">☁️ Google 試算表雙向連線與設定</h2>
+          <span id="connStatusPill" class="status-pill status-disconnected">⚪ 尚未設定網址</span>
+        </div>
+
+        <div id="sheetBanner" class="banner hidden"></div>
+
+        <div class="url-row">
+          <input id="scriptUrlInput" type="url" placeholder="貼上 Google Apps Script Web App 網址（https://script.google.com/macros/s/.../exec）" />
+          <button id="saveUrlBtn" type="button" class="btn btn-mint">💾 儲存網址</button>
+        </div>
+
+        <div class="action-row">
+          <button id="testPostBtn" type="button" class="btn btn-peach">🧪 測試送出</button>
+          <button id="fetchSheetBtn" type="button" class="btn btn-blue">🔄 從試算表讀取最新紀錄</button>
+          <button id="clearUrlBtn" type="button" class="btn btn-soft">清除網址</button>
+        </div>
+
+        <!-- 可展開的 Apps Script 完整程式碼與部署步驟 -->
+        <details class="gas-details">
+          <summary>📋 Google Apps Script 完整程式碼（含 doPost 寫入與 doGet 讀取・點擊展開）</summary>
+          <ol class="gas-steps">
+            <li>開啟您的 Google 試算表，點選上方選單 <strong>「擴充功能」→「Apps Script」</strong>。</li>
+            <li>清除編輯器原有內容，貼上下方完整程式碼並按下儲存（Ctrl+S）。</li>
+            <li>點選右上角 <strong>「部署」→「新增部署作業」</strong>，類型選擇「網頁應用程式」。</li>
+            <li>「執行身分」選 <strong>我</strong>，「誰可以存取」選 <strong>所有人</strong>，按下部署並授權。</li>
+            <li>複製產生的「網頁應用程式網址」，貼到上方輸入框並儲存即可完成雙向連線！</li>
+          </ol>
+
+          <div style="display:flex;justify-content:flex-end;margin-bottom:8px;">
+            <button id="copyGasBtn" type="button" class="btn btn-soft" style="padding:7px 14px;font-size:12px;">
+              📋 一鍵複製程式碼
+            </button>
+          </div>
+
+          <pre id="gasCodeBlock" class="code-block">function doPost(e) {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  var data = JSON.parse(e.postData.contents);
+
+  if (sheet.getLastRow() === 0) {
+    sheet.appendRow(['時間', '姓名', '身分別', '總分', '稱號', '第1關', '第2關', '第3關', '第4關']);
+  }
+
+  sheet.appendRow([
+    data.timestamp || new Date().toLocaleString('zh-TW', { hour12: false }),
+    data.name || '匿名家長',
+    data.role || '新手爸媽',
+    Number(data.totalScore || 0),
+    data.title || '',
+    Number(data.q1Score || 0),
+    Number(data.q2Score || 0),
+    Number(data.q3Score || 0),
+    Number(data.q4Score || 0)
+  ]);
+
+  return ContentService
+    .createTextOutput(JSON.stringify({ status: 'ok' }))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function doGet(e) {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  var rows = sheet.getDataRange().getValues();
+  var records = [];
+
+  for (var i = 1; i &lt; rows.length; i++) {
+    var r = rows[i];
+    if (!r[0] &amp;&amp; !r[1]) continue;
+    records.push({
+      timestamp: String(r[0] || ''),
+      name: String(r[1] || '匿名家長'),
+      role: String(r[2] || '其他'),
+      totalScore: Number(r[3] || 0),
+      title: String(r[4] || ''),
+      q1Score: Number(r[5] || 0),
+      q2Score: Number(r[6] || 0),
+      q3Score: Number(r[7] || 0),
+      q4Score: Number(r[8] || 0),
+      synced: true
+    });
+  }
+
+  return ContentService
+    .createTextOutput(JSON.stringify({ status: 'ok', records: records.reverse() }))
+    .setMimeType(ContentService.MimeType.JSON);
+}</pre>
+        </details>
+      </section>
+
+      <!-- (D) 學習成效紀錄總表 -->
+      <section class="card">
+        <div class="section-header">
+          <h2 class="section-title">📋 學習成效紀錄總表</h2>
+          <div class="action-row" style="margin-bottom:0;">
+            <button id="exportCsvBtn" type="button" class="btn btn-mint">📥 匯出 CSV 報表</button>
+            <button id="syncUnsyncedBtn" type="button" class="btn btn-blue">☁️ 補傳未同步紀錄</button>
+            <button id="loadSampleBtn" type="button" class="btn btn-soft">✨ 載入測試範例資料</button>
+            <button id="clearRecordsBtn" type="button" class="btn btn-danger-soft">🗑️ 清除本機紀錄</button>
+          </div>
+        </div>
+
+        <div id="tableBanner" class="banner hidden"></div>
+
+        <!-- 篩選與搜尋列 -->
+        <div class="filter-bar">
+          <select id="roleFilter" aria-label="依身分別篩選">
+            <option value="ALL">全部身分別</option>
+            <option value="新手爸媽">新手爸媽</option>
+            <option value="家屬照顧者">家屬照顧者</option>
+            <option value="護理人員">護理人員</option>
+            <option value="其他">其他</option>
+          </select>
+          <input id="nameSearchInput" type="text" placeholder="🔍 搜尋參與者姓名關鍵字..." />
+        </div>
+
+        <!-- 資料表格 -->
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>作答時間</th>
+                <th>姓名</th>
+                <th>身分別</th>
+                <th class="text-center">第1關</th>
+                <th class="text-center">第2關</th>
+                <th class="text-center">第3關</th>
+                <th class="text-center">第4關</th>
+                <th class="text-center">總分</th>
+                <th>獲得稱號</th>
+                <th class="text-center">同步狀態</th>
+              </tr>
+            </thead>
+            <tbody id="recordsTbody">
+              <tr>
+                <td colspan="10" class="text-center" style="padding:32px;color:var(--text-muted);">
+                  目前尚無作答紀錄，可點擊「✨ 載入測試範例資料」預覽統計效果。
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- (E) 系統安全設定 -->
+      <section class="card">
+        <div class="section-header">
+          <h2 class="section-title">🔐 系統安全設定（修改管理員密碼）</h2>
+        </div>
+
+        <div id="pwdBanner" class="banner hidden"></div>
+
+        <div class="pwd-grid">
+          <input id="oldPwdInput" type="password" placeholder="請輸入目前密碼" />
+          <input id="newPwdInput" type="password" placeholder="請輸入新密碼（至少 4 碼）" />
+          <button id="changePwdBtn" type="button" class="btn btn-peach">更新密碼</button>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ==================== 二次確認清除彈窗 ==================== -->
+  <div id="confirmClearModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <h3 class="modal-title">⚠️ 確定要清除全部本機紀錄嗎？</h3>
+      <p class="modal-desc">
+        此動作將刪除瀏覽器內儲存的所有作答紀錄（不影響已上傳至 Google 試算表的雲端資料），清除後無法復原。
+      </p>
+      <div class="modal-actions">
+        <button id="cancelClearBtn" type="button" class="btn btn-soft">取消</button>
+        <button id="confirmClearBtn" type="button" class="btn btn-danger">確定清除</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. 常數與 LocalStorage Keys（與遊戲端共用相同規格）
+    // =========================================================================
+    const KEYS = {
+      ADMIN_PWD: 'babyCareGame_adminPwd',
+      SCRIPT_URL: 'babyCareGame_scriptUrl',
+      RECORDS: 'babyCareGame_records'
+    };
+
+    const ROLES = ['新手爸媽', '家屬照顧者', '護理人員', '其他'];
+
+    // =========================================================================
+    // 2. 資料讀寫輔助函式
+    // =========================================================================
+    function getAdminPwd() {
+      return localStorage.getItem(KEYS.ADMIN_PWD) || '1234';
+    }
+
+    function getScriptUrl() {
+      return (localStorage.getItem(KEYS.SCRIPT_URL) || '').trim();
+    }
+
+    function loadRecords() {
+      try {
+        const raw = localStorage.getItem(KEYS.RECORDS);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveRecords(records) {
+      localStorage.setItem(KEYS.RECORDS, JSON.stringify(records));
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function showBanner(elId, msg, type = 'info') {
+      const el = document.getElementById(elId);
+      el.className = `banner banner-${type}`;
+      el.textContent = msg;
+      el.classList.remove('hidden');
+    }
+
+    // =========================================================================
+    // 3. 登入與登出邏輯
+    // =========================================================================
+    const loginView = document.getElementById('loginView');
+    const adminView = document.getElementById('adminView');
+    const loginForm = document.getElementById('loginForm');
+    const loginPwdInput = document.getElementById('loginPwdInput');
+    const loginError = document.getElementById('loginError');
+
+    loginForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (loginPwdInput.value === getAdminPwd()) {
+        loginError.classList.add('hidden');
+        loginPwdInput.value = '';
+        loginView.classList.add('hidden');
+        adminView.classList.remove('hidden');
+        renderAll();
+      } else {
+        loginError.classList.remove('hidden');
+        loginPwdInput.select();
+      }
+    });
+
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+      adminView.classList.add('hidden');
+      loginView.classList.remove('hidden');
+      loginPwdInput.focus();
+    });
+
+    // =========================================================================
+    // 4. 儀表板、圖表、連線狀態與表格渲染
+    // =========================================================================
+    function renderAll() {
+      renderConnectionStatus();
+      renderDashboard();
+      renderTable();
+    }
+
+    function renderConnectionStatus() {
+      const url = getScriptUrl();
+      document.getElementById('scriptUrlInput').value = url;
+      const pill = document.getElementById('connStatusPill');
+      if (url) {
+        pill.className = 'status-pill status-connected';
+        pill.textContent = '🟢 已設定試算表網址';
+      } else {
+        pill.className = 'status-pill status-disconnected';
+        pill.textContent = '⚪ 尚未設定網址';
+      }
+    }
+
+    function renderDashboard() {
+      const records = loadRecords();
+      const total = records.length;
+
+      // KPI 計算
+      const sumTotal = records.reduce((acc, r) => acc + Number(r.totalScore || 0), 0);
+      const avgTotal = total > 0 ? (sumTotal / total).toFixed(1) : '0';
+
+      const excellentCount = records.filter(r => Number(r.totalScore || 0) >= 80).length;
+      const excellentRate = total > 0 ? Math.round((excellentCount / total) * 100) : 0;
+
+      const syncedCount = records.filter(r => Boolean(r.synced)).length;
+      const unsyncedCount = total - syncedCount;
+
+      document.getElementById('kpiTotal').textContent = total;
+      document.getElementById('kpiAvg').textContent = avgTotal;
+      document.getElementById('kpiExcellent').textContent = `${excellentRate}%`;
+      document.getElementById('kpiExcellentSub').textContent = `${excellentCount} / ${total} 人達 ≥80 分`;
+      document.getElementById('kpiSynced').textContent = syncedCount;
+      document.getElementById('kpiUnsyncedSub').textContent = `尚有 ${unsyncedCount} 筆未同步`;
+
+      // 各關卡平均分計算（滿分 25）
+      const qKeys = ['q1Score', 'q2Score', 'q3Score', 'q4Score'];
+      qKeys.forEach((key, idx) => {
+        const sum = records.reduce((acc, r) => acc + Number(r[key] || 0), 0);
+        const avg = total > 0 ? (sum / total) : 0;
+        const pct = Math.min(100, Math.round((avg / 25) * 100));
+        document.getElementById(`barVal${idx + 1}`).textContent = `${avg.toFixed(1)} / 25`;
+        document.getElementById(`barFill${idx + 1}`).style.width = `${pct}%`;
+      });
+
+      // 身分別分佈統計
+      const roleColors = ['var(--peach)', 'var(--blue)', 'var(--mint)', '#FFA726'];
+      const roleGrid = document.getElementById('roleStatsGrid');
+      roleGrid.innerHTML = ROLES.map((role, idx) => {
+        const count = records.filter(r => (r.role || '其他') === role).length;
+        const pct = total > 0 ? Math.round((count / total) * 100) : 0;
+        return `
+          <div class="role-box">
+            <div class="role-box-top">
+              <span>${role}</span>
+              <span style="color:var(--text-muted);">${pct}%</span>
+            </div>
+            <div class="role-box-count">${count} <span style="font-size:12px;font-weight:600;color:var(--text-muted);">人</span></div>
+            <div class="bar-track" style="height:8px;">
+              <div class="bar-fill" style="width:${pct}%;background:${roleColors[idx]};"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderTable() {
+      const records = loadRecords();
+      const roleVal = document.getElementById('roleFilter').value;
+      const keyword = document.getElementById('nameSearchInput').value.trim().toLowerCase();
+
+      const filtered = records.filter(r => {
+        const matchRole = roleVal === 'ALL' || (r.role || '其他') === roleVal;
+        const matchName = !keyword || String(r.name || '').toLowerCase().includes(keyword);
+        return matchRole && matchName;
+      });
+
+      const tbody = document.getElementById('recordsTbody');
+      if (filtered.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="10" class="text-center" style="padding:32px;color:var(--text-muted);">
+              ${records.length === 0 ? '目前尚無作答紀錄，可點擊「✨ 載入測試範例資料」預覽統計效果。' : '查無符合篩選條件的紀錄。'}
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(r => {
+        const syncHtml = r.synced
+          ? '<span class="badge-sync badge-synced">已同步</span>'
+          : '<span class="badge-sync badge-unsynced">未同步</span>';
+        return `
+          <tr>
+            <td style="color:var(--text-muted);">${escapeHtml(r.timestamp)}</td>
+            <td style="font-weight:700;">${escapeHtml(r.name || '匿名家長')}</td>
+            <td>${escapeHtml(r.role || '其他')}</td>
+            <td class="text-center">${Number(r.q1Score || 0)}</td>
+            <td class="text-center">${Number(r.q2Score || 0)}</td>
+            <td class="text-center">${Number(r.q3Score || 0)}</td>
+            <td class="text-center">${Number(r.q4Score || 0)}</td>
+            <td class="text-center score-highlight">${Number(r.totalScore || 0)}</td>
+            <td style="font-weight:700;">${escapeHtml(r.title || '')}</td>
+            <td class="text-center">${syncHtml}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    document.getElementById('roleFilter').addEventListener('change', renderTable);
+    document.getElementById('nameSearchInput').addEventListener('input', renderTable);
+
+    // =========================================================================
+    // 5. Google 試算表雙向連線（POST 寫入 & GET 讀取）
+    // =========================================================================
+    async function postRecordToSheet(url, record) {
+      await fetch(url, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(record)
+      });
+    }
+
+    document.getElementById('saveUrlBtn').addEventListener('click', () => {
+      const url = document.getElementById('scriptUrlInput').value.trim();
+      if (!url || !url.startsWith('https://')) {
+        showBanner('sheetBanner', '⚠ 請輸入有效的 https:// 開頭 Google Apps Script 網址。', 'error');
+        return;
+      }
+      localStorage.setItem(KEYS.SCRIPT_URL, url);
+      renderConnectionStatus();
+      showBanner('sheetBanner', '✅ 已儲存 Google Apps Script 連線網址！', 'success');
+    });
+
+    document.getElementById('clearUrlBtn').addEventListener('click', () => {
+      localStorage.removeItem(KEYS.SCRIPT_URL);
+      renderConnectionStatus();
+      showBanner('sheetBanner', '已清除儲存的試算表網址。', 'warn');
+    });
+
+    // 測試送出一筆資料
+    document.getElementById('testPostBtn').addEventListener('click', async () => {
+      const url = getScriptUrl();
+      if (!url) {
+        showBanner('sheetBanner', '⚠ 請先輸入並儲存 Google Apps Script 網址。', 'warn');
+        return;
+      }
+      showBanner('sheetBanner', '⏳ 正在發送測試資料至 Google 試算表...', 'info');
+      try {
+        await postRecordToSheet(url, {
+          timestamp: new Date().toLocaleString('zh-TW', { hour12: false }),
+          name: '系統測試人員',
+          role: '護理人員',
+          totalScore: 100,
+          title: '滿分神隊友（測試）',
+          q1Score: 25,
+          q2Score: 25,
+          q3Score: 25,
+          q4Score: 25
+        });
+        showBanner('sheetBanner', '✅ 測試資料已送出！請至 Google 試算表確認是否新增一筆測試紀錄。', 'success');
+      } catch (err) {
+        showBanner('sheetBanner', '❌ 送出失敗，請檢查網路連線與 Apps Script 網址是否正確。', 'error');
+      }
+    });
+
+    // 從試算表讀取最新紀錄（GET）
+    document.getElementById('fetchSheetBtn').addEventListener('click', async () => {
+      const url = getScriptUrl();
+      if (!url) {
+        showBanner('sheetBanner', '⚠ 請先輸入並儲存 Google Apps Script 網址。', 'warn');
+        return;
+      }
+      showBanner('sheetBanner', '⏳ 正在從 Google 試算表讀取最新紀錄...', 'info');
+      try {
+        const res = await fetch(url, { method: 'GET' });
+        if (!res.ok) throw new Error('HTTP error ' + res.status);
+        const data = await res.json();
+        const remoteRecords = Array.isArray(data.records) ? data.records : [];
+
+        // 合併遠端紀錄與本機未同步紀錄（以 timestamp + name 去重）
+        const localRecords = loadRecords();
+        const unsyncedLocal = localRecords.filter(r => !r.synced);
+        const seen = new Set();
+        const merged = [];
+
+        [...unsyncedLocal, ...remoteRecords].forEach(rec => {
+          const key = `${rec.timestamp}_${rec.name}_${rec.totalScore}`;
+          if (!seen.has(key)) {
+            seen.add(key);
+            merged.push(rec);
+          }
+        });
+
+        saveRecords(merged);
+        renderAll();
+        showBanner('sheetBanner', `✅ 同步完成！已從試算表載入 ${remoteRecords.length} 筆雲端紀錄。`, 'success');
+      } catch (err) {
+        showBanner('sheetBanner', '❌ 讀取失敗：請確認 Apps Script 已包含 doGet(e) 並部署為「所有人」可存取。', 'error');
+      }
+    });
+
+    // 一鍵複製 Apps Script 程式碼（相容 iFrame）
+    document.getElementById('copyGasBtn').addEventListener('click', () => {
+      const code = document.getElementById('gasCodeBlock').textContent;
+      const ta = document.createElement('textarea');
+      ta.value = code;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showBanner('sheetBanner', '📋 已複製完整 Apps Script 程式碼至剪貼簿！', 'success');
+      } catch (e) {
+        showBanner('sheetBanner', '無法自動複製，請手動選取程式碼複製。', 'warn');
+      }
+      document.body.removeChild(ta);
+    });
+
+    // =========================================================================
+    // 6. 紀錄總表操作（CSV 匯出、補傳、載入範例、清除）
+    // =========================================================================
+    document.getElementById('exportCsvBtn').addEventListener('click', () => {
+      const records = loadRecords();
+      if (records.length === 0) {
+        showBanner('tableBanner', '⚠ 目前沒有可匯出的紀錄。', 'warn');
+        return;
+      }
+
+      const headers = ['作答時間', '姓名', '身分別', '第1關(胃容量)', '第2關(奶嘴流速)', '第3關(餵食角度)', '第4關(拍嗝臥位)', '總分', '獲得稱號', '同步狀態'];
+      const rows = records.map(r => [
+        r.timestamp || '',
+        r.name || '匿名家長',
+        r.role || '其他',
+        Number(r.q1Score || 0),
+        Number(r.q2Score || 0),
+        Number(r.q3Score || 0),
+        Number(r.q4Score || 0),
+        Number(r.totalScore || 0),
+        r.title || '',
+        r.synced ? '已同步' : '未同步'
+      ].map(v => `"${String(v).replace(/"/g, '""')}"`).join(','));
+
+      // 加上 UTF-8 BOM (\uFEFF) 避免 Excel 開啟中文亂碼
+      const csv = '\uFEFF' + headers.join(',') + '\n' + rows.join('\n') + '\n';
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      const dateStr = new Date().toISOString().slice(0, 10);
+      link.download = `寶寶防溢吐奶照護學習成效_${dateStr}.csv`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(link.href);
+
+      showBanner('tableBanner', `📥 已成功匯出 ${records.length} 筆紀錄為 CSV 報表！`, 'success');
+    });
+
+    // 補傳未同步紀錄
+    document.getElementById('syncUnsyncedBtn').addEventListener('click', async () => {
+      const url = getScriptUrl();
+      if (!url) {
+        showBanner('tableBanner', '⚠ 尚未設定試算表網址，請先於上方設定後再補傳。', 'warn');
+        return;
+      }
+      const records = loadRecords();
+      const unsynced = records.filter(r => !r.synced);
+      if (unsynced.length === 0) {
+        showBanner('tableBanner', '✅ 所有紀錄皆已同步至試算表，無須補傳。', 'success');
+        return;
+      }
+
+      showBanner('tableBanner', `⏳ 正在補傳 ${unsynced.length} 筆未同步紀錄...`, 'info');
+      let okCount = 0;
+      for (const rec of unsynced) {
+        try {
+          await postRecordToSheet(url, rec);
+          rec.synced = true;
+          okCount++;
+        } catch (err) {
+          // 保留未同步狀態供下次重試
+        }
+      }
+      saveRecords(records);
+      renderAll();
+      showBanner('tableBanner', `☁️ 已完成補傳 ${okCount} / ${unsynced.length} 筆紀錄！`, 'success');
+    });
+
+    // 載入測試範例資料
+    document.getElementById('loadSampleBtn').addEventListener('click', () => {
+      const now = new Date();
+      const fmt = (minsAgo) => new Date(now.getTime() - minsAgo * 60000).toLocaleString('zh-TW', { hour12: false });
+
+      const samples = [
+        { timestamp: fmt(5),  name: '林小美', role: '新手爸媽',   q1Score: 25, q2Score: 25, q3Score: 25, q4Score: 25, totalScore: 100, title: '滿分神隊友',   synced: true },
+        { timestamp: fmt(18), name: '陳大明', role: '新手爸媽',   q1Score: 15, q2Score: 25, q3Score: 25, q4Score: 20, totalScore: 85,  title: '暖心照護達人', synced: false },
+        { timestamp: fmt(42), name: '王護理師', role: '護理人員', q1Score: 25, q2Score: 25, q3Score: 25, q4Score: 25, totalScore: 100, title: '滿分神隊友',   synced: true },
+        { timestamp: fmt(75), name: '張阿嬤', role: '家屬照顧者', q1Score: 15, q2Score: 25, q3Score: 15, q4Score: 15, totalScore: 70,  title: '暖心照護達人', synced: false },
+        { timestamp: fmt(120), name: '李先生', role: '其他',      q1Score: 10, q2Score: 0,  q3Score: 25, q4Score: 20, totalScore: 55,  title: '潛力新手爸媽', synced: true }
+      ];
+
+      const existing = loadRecords();
+      saveRecords([...samples, ...existing]);
+      renderAll();
+      showBanner('tableBanner', '✨ 已載入 5 筆測試範例資料，您可立即檢視統計圖表與篩選功能！', 'success');
+    });
+
+    // 清除本機紀錄（二次確認彈窗）
+    const confirmClearModal = document.getElementById('confirmClearModal');
+    document.getElementById('clearRecordsBtn').addEventListener('click', () => {
+      if (loadRecords().length === 0) {
+        showBanner('tableBanner', '目前本機沒有任何紀錄可清除。', 'warn');
+        return;
+      }
+      confirmClearModal.classList.remove('hidden');
+    });
+
+    document.getElementById('cancelClearBtn').addEventListener('click', () => {
+      confirmClearModal.classList.add('hidden');
+    });
+
+    confirmClearModal.addEventListener('click', (e) => {
+      if (e.target === confirmClearModal) confirmClearModal.classList.add('hidden');
+    });
+
+    document.getElementById('confirmClearBtn').addEventListener('click', () => {
+      saveRecords([]);
+      confirmClearModal.classList.add('hidden');
+      renderAll();
+      showBanner('tableBanner', '🗑️ 已清除全部本機紀錄。', 'warn');
+    });
+
+    // =========================================================================
+    // 7. 系統安全設定（修改管理員密碼）
+    // =========================================================================
+    document.getElementById('changePwdBtn').addEventListener('click', () => {
+      const oldPwd = document.getElementById('oldPwdInput').value;
+      const newPwd = document.getElementById('newPwdInput').value.trim();
+
+      if (oldPwd !== getAdminPwd()) {
+        showBanner('pwdBanner', '❌ 目前密碼輸入錯誤。', 'error');
+        return;
+      }
+      if (newPwd.length < 4) {
+        showBanner('pwdBanner', '⚠ 新密碼長度至少需 4 碼。', 'warn');
+        return;
+      }
+
+      localStorage.setItem(KEYS.ADMIN_PWD, newPwd);
+      document.getElementById('oldPwdInput').value = '';
+      document.getElementById('newPwdInput').value = '';
+      showBanner('pwdBanner', '🔐 管理員密碼已更新成功！下次登入請使用新密碼。', 'success');
+    });
+  </script>
+</body>
+</html>
