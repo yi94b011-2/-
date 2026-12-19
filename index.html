@@ -205,21 +205,6 @@
       box-shadow: 0 2px 0 #489C82, 0 4px 8px rgba(102, 194, 165, 0.2);
     }
 
-    .btn-blue {
-      background: linear-gradient(135deg, #91D2EA 0%, #7EC8E3 100%);
-      color: #ffffff;
-      box-shadow: 0 5px 0 #53A5C4, 0 10px 18px rgba(126, 200, 227, 0.28);
-      transition: all 0.15s ease;
-    }
-    .btn-blue:hover:not(:disabled) {
-      filter: brightness(1.03);
-      transform: translateY(-1px);
-    }
-    .btn-blue:active:not(:disabled) {
-      transform: translateY(3px);
-      box-shadow: 0 2px 0 #53A5C4, 0 4px 8px rgba(126, 200, 227, 0.2);
-    }
-
     button:disabled {
       opacity: 0.58;
       cursor: not-allowed;
@@ -237,15 +222,6 @@
 
   <!-- 主容器 -->
   <div class="w-full max-w-3xl mx-auto">
-
-    <!-- 頂部功能列：右側永遠保留低調的試算表設定按鈕 -->
-    <div class="flex items-center justify-end mb-2.5">
-      <button id="openSettingsBtn" type="button"
-        class="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-full bg-white/85 hover:bg-white border border-[#EADCD0] text-warmMuted hover:text-warmText shadow-sm transition">
-        <span>⚙️ 試算表連線設定</span>
-        <span id="connStatusDot" class="w-2 h-2 rounded-full bg-amber-400"></span>
-      </button>
-    </div>
 
     <!-- 遊戲進度與分數列（進入關卡後顯示） -->
     <header id="gameHeader" class="hidden mb-4 sm:mb-5 animate-fade-in">
@@ -327,7 +303,7 @@
       <div class="max-w-md mx-auto bg-cream rounded-2xl p-4 sm:p-5 border-2 border-peachLight text-left mb-6 shadow-sm">
         <div class="text-xs font-black text-peachDark mb-3 flex items-center gap-1.5">
           <span>📝</span>
-          <span>參與者基本資料（將記錄於挑戰成績中）</span>
+          <span>參與者基本資料</span>
         </div>
 
         <div class="space-y-3.5">
@@ -348,9 +324,9 @@
                 class="role-btn px-3 py-2 rounded-xl text-xs font-bold border-2 border-peach bg-peachLight text-peachDark transition">
                 新手爸媽
               </button>
-              <button type="button" data-role="準爸媽"
+              <button type="button" data-role="家屬照顧者"
                 class="role-btn px-3 py-2 rounded-xl text-xs font-bold border-2 border-[#EADCD0] bg-white text-warmMuted hover:border-peach/60 transition">
-                準爸媽
+                家屬照顧者
               </button>
               <button type="button" data-role="護理人員"
                 class="role-btn px-3 py-2 rounded-xl text-xs font-bold border-2 border-[#EADCD0] bg-white text-warmMuted hover:border-peach/60 transition">
@@ -800,7 +776,7 @@
       </div>
 
       <!-- 各關卡得分清單 -->
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-6 max-w-2xl mx-auto">
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-7 max-w-2xl mx-auto">
         <div class="bg-cream rounded-xl p-3 border border-peachLight">
           <div class="text-[11px] text-warmMuted font-bold">第 1 關・胃容量</div>
           <div id="res-s1" class="text-lg font-black text-peachDark">25 / 25</div>
@@ -816,38 +792,6 @@
         <div class="bg-cream rounded-xl p-3 border border-peachLight">
           <div class="text-[11px] text-warmMuted font-bold">第 4 關・拍嗝臥位</div>
           <div id="res-s4" class="text-lg font-black text-peachDark">25 / 25</div>
-        </div>
-      </div>
-
-      <!-- 傳送結果至 Google 試算表專區 -->
-      <div class="bg-babyBlueLight/60 border-2 border-babyBlue/50 rounded-2xl p-4 sm:p-5 text-left mb-7">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-          <h3 class="text-sm sm:text-base font-black text-babyBlueDark flex items-center gap-1.5">
-            <span>📊</span>
-            <span>傳送結果至 Google 試算表</span>
-          </h3>
-          <span id="res-sheetStatusBadge" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-white text-warmMuted border border-babyBlue/40">
-            尚未設定試算表
-          </span>
-        </div>
-
-        <label for="feedbackInput" class="block text-xs font-bold text-warmText mb-1.5">
-          對寶寶照護還有任何疑問或回饋嗎？（選填）
-        </label>
-        <textarea id="feedbackInput" rows="2" maxlength="300" placeholder="歡迎留下您的想法或照護疑問..."
-          class="w-full rounded-xl border-2 border-babyBlue/40 bg-white px-3.5 py-2 text-sm text-warmText focus:outline-none focus:border-babyBlueDark mb-3 resize-none"></textarea>
-
-        <!-- 狀態回饋訊息區 -->
-        <div id="uploadMsg" class="hidden rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-bold mb-3"></div>
-
-        <div class="flex flex-col sm:flex-row gap-2.5">
-          <button id="sendSheetBtn" type="button" class="btn-blue flex-1 font-black py-3 px-5 rounded-xl text-sm sm:text-base">
-            📤 將成績送出至 Google 試算表
-          </button>
-          <button id="downloadCsvBtn" type="button"
-            class="bg-white hover:bg-cream text-warmText border-2 border-[#DFD2C5] font-bold py-3 px-4 rounded-xl text-sm transition">
-            📥 下載 CSV 紀錄
-          </button>
         </div>
       </div>
 
@@ -900,49 +844,17 @@
     </section>
   </div>
 
-  <!-- ==================== 試算表連線設定彈窗 ==================== -->
-  <div id="settingsModal" class="hidden fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-lg w-full p-6 border-2 border-peachLight shadow-2xl animate-fade-in">
-      <div class="flex items-center justify-between mb-3">
-        <h3 class="text-lg font-black text-warmText flex items-center gap-2">
-          <span>⚙️</span>
-          <span>Google 試算表連線設定</span>
-        </h3>
-        <button id="closeSettingsBtn" type="button" class="w-8 h-8 rounded-full bg-cream hover:bg-peachLight text-warmMuted font-bold">✕</button>
-      </div>
-
-      <div id="modalConnBadge" class="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1 rounded-full mb-3 bg-amber-50 text-amber-700 border border-amber-200">
-        尚未設定連線網址
-      </div>
-
-      <p class="text-xs text-warmMuted leading-relaxed mb-3">
-        請貼上您部署好的 <strong>Google Apps Script 網頁應用程式網址</strong>（以 <code class="bg-cream px-1 rounded">https://script.google.com/macros/s/.../exec</code> 開頭）。設定會儲存在此瀏覽器中。
-      </p>
-
-      <label for="scriptUrlInput" class="block text-xs font-bold text-warmText mb-1">Apps Script 網址</label>
-      <input id="scriptUrlInput" type="url" placeholder="https://script.google.com/macros/s/....../exec"
-        class="w-full rounded-xl border-2 border-[#EADCD0] bg-cream px-3.5 py-2.5 text-xs sm:text-sm text-warmText focus:outline-none focus:border-babyBlueDark mb-3" />
-
-      <div id="settingsMsg" class="hidden text-xs font-bold rounded-xl px-3 py-2 mb-3"></div>
-
-      <div class="flex items-center justify-end gap-2">
-        <button id="clearUrlBtn" type="button" class="text-xs font-bold text-warmMuted hover:text-rose-600 px-3 py-2 rounded-xl transition">
-          清除設定
-        </button>
-        <button id="saveUrlBtn" type="button" class="btn-mint text-sm font-black px-5 py-2.5 rounded-xl">
-          儲存設定
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- 遊戲與試算表串接邏輯 -->
+  <!-- 遊戲邏輯與背景自動同步至 Google 試算表 -->
   <script>
     // =========================================================================
-    // 管理者可直接在此填入部署好的 Google Apps Script 網頁應用程式網址（選填）
+    // 【管理者設定】請在此貼上您部署好的 Google Apps Script 網頁應用程式網址
+    // （亦可透過管理員後台 admin.html 設定，或於網址加上 ?api=你的網址）
     // =========================================================================
     const DEFAULT_SCRIPT_URL = '';
-    const STORAGE_KEY = 'baby_care_gas_url';
+
+    // 與管理員後台 admin.html 共用的 localStorage 鍵名
+    const RECORDS_KEY = 'babyCareGame_records';
+    const SCRIPT_URL_KEY = 'babyCareGame_scriptUrl';
 
     // 遊戲狀態管理
     const state = {
@@ -954,41 +866,128 @@
         stage3: 0,
         stage4: 0
       },
+      s3Angle: 15,
       s1Done: false,
       s2Done: false,
       s3Done: false,
       s4PatCount: 0,
       s4Done: false,
-      hasUploaded: false
+      hasSavedCurrentRun: false
     };
 
-    // 取得目前生效的 Apps Script URL
+    // 三層自動取得 Apps Script 網址：1. 網址參數 ?api=  2. DEFAULT_SCRIPT_URL  3. localStorage
     function getScriptUrl() {
-      const saved = (localStorage.getItem(STORAGE_KEY) || '').trim();
-      return saved || DEFAULT_SCRIPT_URL.trim();
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const paramUrl = (params.get('api') || '').trim();
+        if (paramUrl && paramUrl.startsWith('https://')) {
+          localStorage.setItem(SCRIPT_URL_KEY, paramUrl);
+          return paramUrl;
+        }
+      } catch (e) {}
+
+      if (DEFAULT_SCRIPT_URL && DEFAULT_SCRIPT_URL.trim().startsWith('https://')) {
+        return DEFAULT_SCRIPT_URL.trim();
+      }
+
+      try {
+        const saved = (localStorage.getItem(SCRIPT_URL_KEY) || '').trim();
+        if (saved && saved.startsWith('https://')) return saved;
+      } catch (e) {}
+
+      return '';
     }
 
-    // 更新連線狀態顯示（頂部按鈕綠點、設定彈窗、結算頁徽章）
-    function refreshConnectionUI() {
-      const url = getScriptUrl();
-      const isConnected = Boolean(url);
-      const dot = document.getElementById('connStatusDot');
-      const modalBadge = document.getElementById('modalConnBadge');
-      const resBadge = document.getElementById('res-sheetStatusBadge');
-
-      if (isConnected) {
-        dot.className = 'w-2 h-2 rounded-full bg-mint';
-        modalBadge.className = 'inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1 rounded-full mb-3 bg-mintLight text-mintDark border border-mint/40';
-        modalBadge.textContent = '● 已連線至 Google 試算表';
-        resBadge.className = 'text-[11px] font-bold px-2.5 py-1 rounded-full bg-mintLight text-mintDark border border-mint/40';
-        resBadge.textContent = '● 已連線';
-      } else {
-        dot.className = 'w-2 h-2 rounded-full bg-amber-400';
-        modalBadge.className = 'inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1 rounded-full mb-3 bg-amber-50 text-amber-700 border border-amber-200';
-        modalBadge.textContent = '○ 尚未設定連線網址';
-        resBadge.className = 'text-[11px] font-bold px-2.5 py-1 rounded-full bg-white text-amber-700 border border-amber-200';
-        resBadge.textContent = '○ 尚未設定';
+    // 讀寫本機紀錄（供 admin.html 與斷線補傳使用）
+    function loadRecords() {
+      try {
+        return JSON.parse(localStorage.getItem(RECORDS_KEY) || '[]');
+      } catch (e) {
+        return [];
       }
+    }
+
+    function saveRecords(records) {
+      try {
+        localStorage.setItem(RECORDS_KEY, JSON.stringify(records));
+      } catch (e) {}
+    }
+
+    // 背景靜默傳送單筆紀錄至 Google 試算表
+    async function silentPostToSheet(record) {
+      const url = getScriptUrl();
+      if (!url) return false;
+
+      try {
+        await fetch(url, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(record)
+        });
+        return true;
+      } catch (err) {
+        return false;
+      }
+    }
+
+    // 結算時自動儲存本機並背景送出至試算表
+    async function autoSaveAndSyncResult() {
+      if (state.hasSavedCurrentRun) return;
+      state.hasSavedCurrentRun = true;
+
+      const totalScore = getTotalScore();
+      const { title: earnedTitle } = getTitleInfo(totalScore);
+      const recordId = 'rec_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
+
+      const record = {
+        id: recordId,
+        timestamp: new Date().toLocaleString('zh-TW', { hour12: false }),
+        name: state.playerName || '匿名家長',
+        role: state.playerRole,
+        totalScore: totalScore,
+        title: earnedTitle,
+        s1: state.scores.stage1,
+        s2: state.scores.stage2,
+        s3: state.scores.stage3,
+        s4: state.scores.stage4,
+        angle: `${state.s3Angle}°`,
+        source: '玩家端自動送出',
+        synced: false
+      };
+
+      const records = loadRecords();
+      records.push(record);
+      saveRecords(records);
+
+      const ok = await silentPostToSheet(record);
+      if (ok) {
+        const latest = loadRecords();
+        const target = latest.find(r => r.id === recordId);
+        if (target) {
+          target.synced = true;
+          saveRecords(latest);
+        }
+      }
+    }
+
+    // 背景靜默補傳未同步的離線紀錄
+    async function syncPendingRecordsSilently() {
+      const url = getScriptUrl();
+      if (!url || !navigator.onLine) return;
+
+      const records = loadRecords();
+      let changed = false;
+      for (let i = 0; i < records.length; i++) {
+        if (!records[i].synced) {
+          const ok = await silentPostToSheet(records[i]);
+          if (ok) {
+            records[i].synced = true;
+            changed = true;
+          }
+        }
+      }
+      if (changed) saveRecords(records);
     }
 
     // 計算總分與稱號
@@ -1047,12 +1046,13 @@
 
     function resetGame() {
       state.scores = { stage1: 0, stage2: 0, stage3: 0, stage4: 0 };
+      state.s3Angle = 15;
       state.s1Done = false;
       state.s2Done = false;
       state.s3Done = false;
       state.s4PatCount = 0;
       state.s4Done = false;
-      state.hasUploaded = false;
+      state.hasSavedCurrentRun = false;
       updateScoreUI();
 
       // 重置第 1 關
@@ -1098,14 +1098,6 @@
       document.getElementById('s4-warn').classList.add('hidden');
       document.getElementById('s4-actions').classList.remove('hidden');
       document.getElementById('s4-feedback').classList.add('hidden');
-
-      // 重置結算頁上傳區
-      document.getElementById('feedbackInput').value = '';
-      document.getElementById('feedbackInput').disabled = false;
-      document.getElementById('uploadMsg').classList.add('hidden');
-      const sendBtn = document.getElementById('sendSheetBtn');
-      sendBtn.disabled = false;
-      sendBtn.textContent = '📤 將成績送出至 Google 試算表';
     }
 
     // ==================== 首頁身分別選擇與開始 ====================
@@ -1152,7 +1144,6 @@
       if (d45 === '25') correctCount++;
       if (d7 === '50') correctCount++;
 
-      // 計分：全對 25、對 2 題 15、對 1 題 10、全錯 0
       const scoreMap = { 3: 25, 2: 15, 1: 10, 0: 0 };
       const gained = scoreMap[correctCount];
       state.scores.stage1 = gained;
@@ -1240,6 +1231,7 @@
       document.getElementById('s3-actions').classList.add('hidden');
 
       const angle = Number(s3Slider.value);
+      state.s3Angle = angle;
       const banner = document.getElementById('s3-resultBanner');
 
       if (angle >= 45 && angle <= 60) {
@@ -1266,7 +1258,6 @@
       if (state.s4PatCount >= 5) return;
       state.s4PatCount++;
 
-      // 手部輕拍 + 寶寶微震動回饋
       const hand = document.getElementById('s4-hand');
       const babyWrap = document.getElementById('s4-babyWrap');
       hand.classList.remove('animate-pat');
@@ -1275,10 +1266,8 @@
       hand.classList.add('animate-pat');
       babyWrap.classList.add('animate-shake');
 
-      // 裝置若支援震動則給予輕微觸覺回饋
       if (navigator.vibrate) navigator.vibrate(25);
 
-      // 產生氣泡往上飄散
       const layer = document.getElementById('s4-bubbleLayer');
       for (let i = 0; i < 2; i++) {
         const bubble = document.createElement('div');
@@ -1348,7 +1337,7 @@
       document.getElementById('s4-feedback').classList.remove('hidden');
     });
 
-    // ==================== 結算頁面 ====================
+    // ==================== 結算頁面（自動靜默送出成績） ====================
     document.getElementById('s4-finishBtn').addEventListener('click', () => {
       const total = getTotalScore();
       const { title, emoji } = getTitleInfo(total);
@@ -1362,147 +1351,15 @@
       document.getElementById('res-s3').textContent = `${state.scores.stage3} / 25`;
       document.getElementById('res-s4').textContent = `${state.scores.stage4} / 25`;
 
-      refreshConnectionUI();
       showScreen('result');
+
+      // 背景自動儲存並靜默送出至 Google 試算表
+      autoSaveAndSyncResult();
     });
 
-    // 組合送出資料 JSON
-    function buildPayload() {
-      const totalScore = getTotalScore();
-      const { title: earnedTitle } = getTitleInfo(totalScore);
-      const feedbackText = document.getElementById('feedbackInput').value.trim();
-
-      return {
-        timestamp: new Date().toLocaleString('zh-TW', { hour12: false }),
-        playerName: state.playerName || '匿名家長',
-        role: state.playerRole,
-        totalScore: totalScore,
-        title: earnedTitle,
-        stage1Score: state.scores.stage1,
-        stage2Score: state.scores.stage2,
-        stage3Score: state.scores.stage3,
-        stage4Score: state.scores.stage4,
-        feedback: feedbackText
-      };
-    }
-
-    // 傳送至 Google 試算表
-    document.getElementById('sendSheetBtn').addEventListener('click', async () => {
-      const msgEl = document.getElementById('uploadMsg');
-      const sendBtn = document.getElementById('sendSheetBtn');
-
-      if (state.hasUploaded) return;
-
-      const url = getScriptUrl();
-      if (!url) {
-        msgEl.className = 'rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-bold mb-3 bg-amber-50 border border-amber-300 text-amber-800';
-        msgEl.textContent = '⚠ 尚未設定試算表連線網址！請先點擊右上角「⚙️ 試算表連線設定」貼上您的 Apps Script 網址。';
-        msgEl.classList.remove('hidden');
-        return;
-      }
-
-      const payload = buildPayload();
-      sendBtn.disabled = true;
-      sendBtn.textContent = '⏳ 傳送中，請稍候...';
-      msgEl.className = 'rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-bold mb-3 bg-white border border-babyBlue/50 text-babyBlueDark';
-      msgEl.textContent = '正在將挑戰紀錄寫入 Google 試算表...';
-      msgEl.classList.remove('hidden');
-
-      try {
-        await fetch(url, {
-          method: 'POST',
-          mode: 'no-cors',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify(payload)
-        });
-
-        state.hasUploaded = true;
-        document.getElementById('feedbackInput').disabled = true;
-        sendBtn.textContent = '✔ 已送出至 Google 試算表';
-        msgEl.className = 'rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-bold mb-3 bg-mintLight border border-mint/50 text-mintDark';
-        msgEl.textContent = '🎉 成績已成功送出至 Google 試算表！感謝您的參與與回饋。';
-      } catch (err) {
-        sendBtn.disabled = false;
-        sendBtn.textContent = '📤 重新送出至 Google 試算表';
-        msgEl.className = 'rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-bold mb-3 bg-rose-50 border border-rose-300 text-rose-700';
-        msgEl.textContent = '❌ 傳送失敗，請確認網路連線或 Apps Script 網址是否正確，也可改用「下載 CSV 紀錄」。';
-      }
-    });
-
-    // 下載 CSV 紀錄（含 UTF-8 BOM）
-    document.getElementById('downloadCsvBtn').addEventListener('click', () => {
-      const p = buildPayload();
-      const headers = ['時間', '參與者姓名', '身分別', '總分', '稱號', '第1關得分', '第2關得分', '第3關得分', '第4關得分', '疑問與回饋'];
-      const row = [
-        p.timestamp,
-        p.playerName,
-        p.role,
-        p.totalScore,
-        p.title,
-        p.stage1Score,
-        p.stage2Score,
-        p.stage3Score,
-        p.stage4Score,
-        p.feedback
-      ].map(val => `"${String(val).replace(/"/g, '""')}"`);
-
-      const csvContent = '\uFEFF' + headers.join(',') + '\n' + row.join(',') + '\n';
-      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-      const link = document.createElement('a');
-      link.href = URL.createObjectURL(blob);
-      link.download = `寶寶防溢吐奶照護成績_${p.playerName}.csv`;
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      URL.revokeObjectURL(link.href);
-    });
-
-    // ==================== 設定彈窗邏輯 ====================
-    const settingsModal = document.getElementById('settingsModal');
-    const scriptUrlInput = document.getElementById('scriptUrlInput');
-    const settingsMsg = document.getElementById('settingsMsg');
-
-    document.getElementById('openSettingsBtn').addEventListener('click', () => {
-      scriptUrlInput.value = getScriptUrl();
-      settingsMsg.classList.add('hidden');
-      refreshConnectionUI();
-      settingsModal.classList.remove('hidden');
-    });
-
-    document.getElementById('closeSettingsBtn').addEventListener('click', () => {
-      settingsModal.classList.add('hidden');
-    });
-
-    settingsModal.addEventListener('click', e => {
-      if (e.target === settingsModal) settingsModal.classList.add('hidden');
-    });
-
-    document.getElementById('saveUrlBtn').addEventListener('click', () => {
-      const val = scriptUrlInput.value.trim();
-      if (!val || !val.startsWith('https://')) {
-        settingsMsg.className = 'text-xs font-bold rounded-xl px-3 py-2 mb-3 bg-rose-50 text-rose-700 border border-rose-200';
-        settingsMsg.textContent = '請輸入有效的 https:// 開頭 Apps Script 網址。';
-        settingsMsg.classList.remove('hidden');
-        return;
-      }
-      localStorage.setItem(STORAGE_KEY, val);
-      refreshConnectionUI();
-      settingsMsg.className = 'text-xs font-bold rounded-xl px-3 py-2 mb-3 bg-mintLight text-mintDark border border-mint/40';
-      settingsMsg.textContent = '✔ 已儲存設定並完成連線！';
-      settingsMsg.classList.remove('hidden');
-    });
-
-    document.getElementById('clearUrlBtn').addEventListener('click', () => {
-      localStorage.removeItem(STORAGE_KEY);
-      scriptUrlInput.value = DEFAULT_SCRIPT_URL;
-      refreshConnectionUI();
-      settingsMsg.className = 'text-xs font-bold rounded-xl px-3 py-2 mb-3 bg-amber-50 text-amber-800 border border-amber-200';
-      settingsMsg.textContent = '已清除瀏覽器儲存的網址。';
-      settingsMsg.classList.remove('hidden');
-    });
-
-    // 初始化連線狀態
-    refreshConnectionUI();
+    // 頁面載入與網路恢復時，背景靜默補傳尚未同步的離線紀錄
+    window.addEventListener('load', syncPendingRecordsSilently);
+    window.addEventListener('online', syncPendingRecordsSilently);
   </script>
 </body>
 </html>
