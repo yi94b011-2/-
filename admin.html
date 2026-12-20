@@ -537,14 +537,8 @@
     }
 
     /* =========================================================================
-       4. 系統安全設定與頁尾
+       頁尾
        ========================================================================= */
-    .pwd-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr auto;
-      gap: 10px;
-    }
-
     .site-footer {
       width: 100%;
       text-align: center;
@@ -568,9 +562,6 @@
     }
 
     @media (max-width: 600px) {
-      .pwd-grid {
-        grid-template-columns: 1fr;
-      }
       .brand h1 {
         font-size: 15px;
       }
@@ -759,24 +750,6 @@
         </div>
       </section>
 
-      <!-- (D) 系統安全設定（雲端同步密碼） -->
-      <section class="card">
-        <div class="section-header">
-          <h2 class="section-title">🔐 系統安全設定（雲端修改管理員密碼）</h2>
-        </div>
-        <p style="font-size:12px;color:var(--text-muted);margin-bottom:12px;">
-          密碼儲存於 Google 雲端，修改後所有電腦與手機登入皆會同步套用新密碼。
-        </p>
-
-        <div id="pwdBanner" class="banner hidden"></div>
-
-        <div class="pwd-grid">
-          <input id="oldPwdInput" type="password" placeholder="請輸入目前密碼" />
-          <input id="newPwdInput" type="password" placeholder="請輸入新密碼（至少 4 碼）" />
-          <button id="changePwdBtn" type="button" class="btn btn-peach">更新雲端密碼</button>
-        </div>
-      </section>
-
     </main>
   </div>
 
@@ -787,7 +760,7 @@
 
   <script>
     // =========================================================================
-    // 【直接綁定試算表】請將您部署好的 Google Apps Script /exec 網址貼在下方單引號內
+    // 【直接綁定試算表與固定密碼】
     // =========================================================================
     const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwKAiGXSm6b9mFZYaalrihqgTdBqNbWIuI6kaU6pGtT9A5fpoHDcxBSpjR-3wWvWASzBg/exec';
     const ADMIN_PASSWORD = 'Yi94b011';
@@ -818,59 +791,27 @@
       return Number(val) || 0;
     }
 
-    async function postCloudApi(payload) {
-      const res = await fetch(SCRIPT_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(payload)
-      });
-      return await res.json();
-    }
-
     // =========================================================================
-    // 2. 登入與登出（雲端驗證密碼）
+    // 2. 登入與登出（直接比對密碼，無需雲端驗證）
     // =========================================================================
     const loginView = document.getElementById('loginView');
     const adminView = document.getElementById('adminView');
     const loginForm = document.getElementById('loginForm');
     const loginPwdInput = document.getElementById('loginPwdInput');
     const loginError = document.getElementById('loginError');
-    const loginBtn = document.getElementById('loginBtn');
 
     loginForm.addEventListener('submit', async (e) => {
       e.preventDefault();
-      if (!SCRIPT_URL.startsWith('https://')) {
-        loginError.textContent = '尚未於程式碼中的 SCRIPT_URL 填入有效的 Apps Script 網址。';
+      if (loginPwdInput.value === ADMIN_PASSWORD) {
+        loginError.classList.add('hidden');
+        loginPwdInput.value = '';
+        loginView.classList.add('hidden');
+        adminView.classList.remove('hidden');
+        await fetchCloudRecords();
+      } else {
+        loginError.textContent = '密碼錯誤，請重新輸入。';
         loginError.classList.remove('hidden');
-        return;
-      }
-
-      loginError.classList.add('hidden');
-      loginBtn.disabled = true;
-      loginBtn.textContent = '⏳ 雲端驗證中...';
-
-      try {
-        const result = await postCloudApi({
-          action: 'login',
-          password: loginPwdInput.value
-        });
-
-        if (result.status === 'ok' && result.valid) {
-          loginPwdInput.value = '';
-          loginView.classList.add('hidden');
-          adminView.classList.remove('hidden');
-          await fetchCloudRecords();
-        } else {
-          loginError.textContent = '密碼錯誤，請重新輸入。';
-          loginError.classList.remove('hidden');
-          loginPwdInput.select();
-        }
-      } catch (err) {
-        loginError.textContent = '無法連線至 Google 試算表，請確認 Apps Script 已部署新版本且權限設為「所有人」。';
-        loginError.classList.remove('hidden');
-      } finally {
-        loginBtn.disabled = false;
-        loginBtn.textContent = '🔓 登入管理員後台';
+        loginPwdInput.select();
       }
     });
 
@@ -902,7 +843,7 @@
         statusText.textContent = `🟢 已同步 Google 試算表（共 ${cloudRecords.length} 筆雲端紀錄）`;
       } catch (err) {
         statusText.textContent = '🔴 同步失敗，請點擊「重新同步雲端資料」重試';
-        showBanner('tableBanner', '❌ 無法讀取試算表資料，請確認 Apps Script 已更新並部署為「所有人」。', 'error');
+        showBanner('tableBanner', '❌ 無法讀取試算表資料，請確認 Apps Script 已部署為「所有人」。', 'error');
       } finally {
         refreshBtn.disabled = false;
       }
@@ -1037,47 +978,6 @@
       URL.revokeObjectURL(link.href);
 
       showBanner('tableBanner', `📥 已成功匯出 ${cloudRecords.length} 筆雲端紀錄為 CSV 報表！`, 'success');
-    });
-
-    // =========================================================================
-    // 6. 雲端修改管理員密碼（所有裝置同步生效）
-    // =========================================================================
-    document.getElementById('changePwdBtn').addEventListener('click', async () => {
-      const oldPassword = document.getElementById('oldPwdInput').value;
-      const newPassword = document.getElementById('newPwdInput').value.trim();
-      const btn = document.getElementById('changePwdBtn');
-
-      if (!oldPassword) {
-        showBanner('pwdBanner', '⚠ 請輸入目前密碼。', 'warn');
-        return;
-      }
-      if (newPassword.length < 4) {
-        showBanner('pwdBanner', '⚠ 新密碼長度至少需 4 碼。', 'warn');
-        return;
-      }
-
-      btn.disabled = true;
-      btn.textContent = '更新中...';
-
-      try {
-        const res = await postCloudApi({
-          action: 'changePassword',
-          oldPassword,
-          newPassword
-        });
-        if (res.status === 'ok') {
-          document.getElementById('oldPwdInput').value = '';
-          document.getElementById('newPwdInput').value = '';
-          showBanner('pwdBanner', '🔐 密碼已更新至雲端，所有裝置皆已同步生效！', 'success');
-        } else {
-          showBanner('pwdBanner', '❌ ' + (res.message || '密碼更新失敗'), 'error');
-        }
-      } catch (err) {
-        showBanner('pwdBanner', '❌ 連線失敗，請稍後再試。', 'error');
-      } finally {
-        btn.disabled = false;
-        btn.textContent = '更新雲端密碼';
-      }
     });
   </script>
 </body>
