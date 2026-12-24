@@ -856,6 +856,78 @@
     const RECORDS_KEY = 'babyCareGame_records';
     const SCRIPT_URL_KEY = 'babyCareGame_scriptUrl';
 
+    // =========================================================================
+    // 純程式碼互動音效模組（Web Audio API，免 MP3）
+    // =========================================================================
+    const SoundFX = (() => {
+      let ctx = null;
+      let enabled = true;
+
+      function getContext() {
+        if (!ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) ctx = new AudioCtx();
+        }
+        if (ctx && ctx.state === 'suspended') ctx.resume();
+        return ctx;
+      }
+
+      function playTone(freq, startTime, duration, type = 'sine', volume = 0.2) {
+        const audioCtx = getContext();
+        if (!audioCtx || !enabled) return;
+
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, startTime);
+
+        gain.gain.setValueAtTime(0.001, startTime);
+        gain.gain.exponentialRampToValueAtTime(volume, startTime + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, startTime + duration);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        osc.start(startTime);
+        osc.stop(startTime + duration + 0.02);
+      }
+
+      return {
+        // 1. 答對音效：輕快柔和的「叮咚」（C5 → G5）
+        correct() {
+          const c = getContext();
+          if (!c || !enabled) return;
+          const now = c.currentTime;
+          playTone(523.25, now, 0.14, 'sine', 0.22);
+          playTone(783.99, now + 0.12, 0.28, 'sine', 0.24);
+        },
+
+        // 2. 答錯音效：溫和不刺耳的提示音（E4 → C4）
+        wrong() {
+          const c = getContext();
+          if (!c || !enabled) return;
+          const now = c.currentTime;
+          playTone(329.63, now, 0.16, 'triangle', 0.18);
+          playTone(261.63, now + 0.15, 0.26, 'triangle', 0.16);
+        },
+
+        // 3. 通關結算音效：歡樂上行和弦（Do → Mi → Sol → 高音 Do）
+        win() {
+          const c = getContext();
+          if (!c || !enabled) return;
+          const now = c.currentTime;
+          [523.25, 659.25, 783.99, 1046.50].forEach((freq, i) => {
+            playTone(freq, now + i * 0.11, 0.28, 'sine', 0.2);
+          });
+        },
+
+        setEnabled(val) {
+          enabled = Boolean(val);
+        }
+      };
+    })();
+
     // 遊戲狀態管理
     const state = {
       playerName: '匿名家長',
@@ -1154,9 +1226,11 @@
 
       const banner = document.getElementById('s1-resultBanner');
       if (correctCount === 3) {
+        SoundFX.correct();
         banner.className = 'rounded-2xl p-4 mb-4 font-bold text-sm sm:text-base bg-mintLight border-2 border-mint/50 text-mintDark';
         banner.textContent = `🎉 太棒了！全部配對正確（+${gained} 分）：第 1 天龍眼 5cc、第 4～5 天荔枝 25cc、第 7 天桃子 50cc。`;
       } else {
+        SoundFX.wrong();
         banner.className = 'rounded-2xl p-4 mb-4 font-bold text-sm sm:text-base bg-amber-50 border-2 border-amber-300 text-amber-800';
         banner.textContent = `答對了 ${correctCount} / 3 題（+${gained} 分）！正確配對為：第 1 天龍眼（5cc）、第 4～5 天荔枝（25cc）、第 7 天桃子（50cc）。`;
       }
@@ -1190,12 +1264,15 @@
 
         const banner = document.getElementById('s2-resultBanner');
         if (isCorrect) {
+          SoundFX.correct();
           banner.className = 'rounded-2xl p-4 mb-4 font-bold text-sm sm:text-base bg-mintLight border-2 border-mint/50 text-mintDark';
           banner.textContent = '🎉 答對了（+25 分）！「選項 B：孔洞合適」能穩定一滴一滴落下，不快速大量流出，最安全！';
         } else if (choice === 'C') {
+          SoundFX.wrong();
           banner.className = 'rounded-2xl p-4 mb-4 font-bold text-sm sm:text-base bg-rose-50 border-2 border-rose-300 text-rose-700';
           banner.textContent = '😅 選錯囉（+0 分）！「孔洞過大」如水柱流出，易讓寶寶嗆奶或吸入過多氣體造成吐奶。正確答案為選項 B。';
         } else {
+          SoundFX.wrong();
           banner.className = 'rounded-2xl p-4 mb-4 font-bold text-sm sm:text-base bg-amber-50 border-2 border-amber-300 text-amber-800';
           banner.textContent = '😅 差一點點（+0 分）！「孔洞過小」久久才滴一滴，寶寶吸吮費力易疲累。正確答案為選項 B。';
         }
@@ -1235,15 +1312,18 @@
       const banner = document.getElementById('s3-resultBanner');
 
       if (angle >= 45 && angle <= 60) {
+        SoundFX.correct();
         state.scores.stage3 = 25;
         updateScoreUI();
         banner.className = 'rounded-2xl p-4 mb-4 font-bold text-sm sm:text-base bg-mintLight border-2 border-mint/50 text-mintDark';
         banner.textContent = `🎉 角度完美（+25 分）！${angle}° 落在 45°～60° 黃金防逆流角度，頭高腳低最安全！`;
       } else if (angle < 45) {
+        SoundFX.wrong();
         state.scores.stage3 = 0;
         banner.className = 'rounded-2xl p-4 mb-4 font-bold text-sm sm:text-base bg-rose-50 border-2 border-rose-300 text-rose-700';
         banner.textContent = `⚠ 目前為 ${angle}°（+0 分）：太過平躺，容易引發胃食道逆流或嗆奶！建議抬高至 45°～60°。`;
       } else {
+        SoundFX.wrong();
         state.scores.stage3 = 0;
         banner.className = 'rounded-2xl p-4 mb-4 font-bold text-sm sm:text-base bg-amber-50 border-2 border-amber-300 text-amber-800';
         banner.textContent = `⚠ 目前為 ${angle}°（+0 分）：角度過於直挺！建議調整在 45°～60° 之間最舒適安全。`;
@@ -1321,14 +1401,17 @@
 
       const banner = document.getElementById('s4-resultBanner');
       if (hasRight && hasProne && !hasWrong) {
+        SoundFX.correct();
         state.scores.stage4 = 25;
         banner.className = 'rounded-2xl p-4 mb-4 font-bold text-sm sm:text-base bg-mintLight border-2 border-mint/50 text-mintDark';
         banner.textContent = '🎉 完全正確（+25 分）！「右側臥」與「俯臥」最能促進胃排空與降低胃殘餘量！';
       } else if ((hasRight || hasProne) && !hasWrong) {
+        SoundFX.correct();
         state.scores.stage4 = 15;
         banner.className = 'rounded-2xl p-4 mb-4 font-bold text-sm sm:text-base bg-amber-50 border-2 border-amber-300 text-amber-800';
         banner.textContent = '👍 答對一個（+15 分）！「右側臥」與「俯臥」兩者皆是餐後促進胃排空的最佳臥位喔！';
       } else {
+        SoundFX.wrong();
         state.scores.stage4 = 0;
         banner.className = 'rounded-2xl p-4 mb-4 font-bold text-sm sm:text-base bg-rose-50 border-2 border-rose-300 text-rose-700';
         banner.textContent = '😅 答錯囉（+0 分）！正確答案是「右側臥」與「俯臥」，切勿讓寶寶立即平躺喔！';
@@ -1352,6 +1435,7 @@
       document.getElementById('res-s4').textContent = `${state.scores.stage4} / 25`;
 
       showScreen('result');
+      SoundFX.win();
 
       // 背景自動儲存並靜默送出至 Google 試算表
       autoSaveAndSyncResult();
@@ -1360,79 +1444,6 @@
     // 頁面載入與網路恢復時，背景靜默補傳尚未同步的離線紀錄
     window.addEventListener('load', syncPendingRecordsSilently);
     window.addEventListener('online', syncPendingRecordsSilently);
-    // =========================================================================
-// 純程式碼互動音效模組（Web Audio API，免 MP3）
-// =========================================================================
-const SoundFX = (() => {
-  let ctx = null;
-  let enabled = true; // 預設開啟音效
-
-  function getContext() {
-    if (!ctx) {
-      const AudioCtx = window.AudioContext || window.webkitAudioContext;
-      if (AudioCtx) ctx = new AudioCtx();
-    }
-    if (ctx && ctx.state === 'suspended') ctx.resume();
-    return ctx;
-  }
-
-  function playTone(freq, startTime, duration, type = 'sine', volume = 0.2) {
-    const audioCtx = getContext();
-    if (!audioCtx || !enabled) return;
-
-    const osc = audioCtx.createOscillator();
-    const gain = audioCtx.createGain();
-
-    osc.type = type;
-    osc.frequency.setValueAtTime(freq, startTime);
-
-    // 淡入淡出，避免爆音
-    gain.gain.setValueAtTime(0.001, startTime);
-    gain.gain.exponentialRampToValueAtTime(volume, startTime + 0.02);
-    gain.gain.exponentialRampToValueAtTime(0.001, startTime + duration);
-
-    osc.connect(gain);
-    gain.connect(audioCtx.destination);
-
-    osc.start(startTime);
-    osc.stop(startTime + duration + 0.02);
-  }
-
-  return {
-    // 1. 答對音效：輕快柔和的「叮咚」（C5 → G5）
-    correct() {
-      const c = getContext();
-      if (!c || !enabled) return;
-      const now = c.currentTime;
-      playTone(523.25, now, 0.14, 'sine', 0.22);        // Do
-      playTone(783.99, now + 0.12, 0.28, 'sine', 0.24); // Sol
-    },
-
-    // 2. 答錯音效：溫和不刺耳的提示音（E4 → C4）
-    wrong() {
-      const c = getContext();
-      if (!c || !enabled) return;
-      const now = c.currentTime;
-      playTone(329.63, now, 0.16, 'triangle', 0.18);        // Mi
-      playTone(261.63, now + 0.15, 0.26, 'triangle', 0.16); // Do
-    },
-
-    // 3. 通關結算音效：歡樂上行和弦（Do → Mi → Sol → 高音 Do）
-    win() {
-      const c = getContext();
-      if (!c || !enabled) return;
-      const now = c.currentTime;
-      [523.25, 659.25, 783.99, 1046.50].forEach((freq, i) => {
-        playTone(freq, now + i * 0.11, 0.28, 'sine', 0.2);
-      });
-    },
-
-    // 開關控制（可與靜音按鈕連動）
-    setEnabled(val) {
-      enabled = Boolean(val);
-    }
-  };
-})();
   </script>
 </body>
 </html>
