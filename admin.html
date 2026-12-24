@@ -928,7 +928,7 @@
 
       tbody.innerHTML = filtered.map(r => `
         <tr>
-          <td style="color:var(--text-muted);">${escapeHtml(r.timestamp)}</td>
+          <td style="color:var(--text-muted);">${escapeHtml(formatTimestamp(r.timestamp))}</td>
           <td style="font-weight:700;">${escapeHtml(r.name || '匿名家長')}</td>
           <td>${escapeHtml(r.role || '其他')}</td>
           <td class="text-center">${getStageScore(r, 1)}</td>
@@ -979,6 +979,28 @@
 
       showBanner('tableBanner', `📥 已成功匯出 ${cloudRecords.length} 筆雲端紀錄為 CSV 報表！`, 'success');
     });
+        // 將試算表傳來的 UTC 時間（...Z）自動轉回台灣時間（YYYY/MM/DD HH:mm:ss）
+    function formatTimestamp(ts) {
+      if (!ts) return '';
+      const str = String(ts).trim();
+      // 若為 ISO UTC 格式（如 2026-12-21T08:50:30.000Z），轉為台北時區
+      if (/^\d{4}-\d{2}-\d{2}T/.test(str)) {
+        const d = new Date(str);
+        if (!isNaN(d.getTime())) {
+          return d.toLocaleString('zh-TW', {
+            timeZone: 'Asia/Taipei',
+            year: 'numeric',
+            month: '2-digit',
+            day: '2-digit',
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit',
+            hour12: false
+          });
+        }
+      }
+      return str;
+    }
   </script>
 </body>
 </html>
